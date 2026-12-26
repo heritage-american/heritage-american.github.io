@@ -58,6 +58,7 @@ fieldset{border:0;margin-top:24px}
 .note{font-size:14px;line-height:20px;color:var(--soft);margin-top:8px}
 #out{background:#fffdf7;border:2px solid var(--ink);border-radius:4px;padding:24px}
 #count{font-size:24px;line-height:32px}
+#verdict{margin-top:8px;font-weight:700}#verdict:empty{display:none}
 #out ul{list-style:none}
 #out li{padding:24px 0;border-bottom:1px solid #d8cdb4}
 #out li:last-child{border:0;padding-bottom:0}
@@ -116,7 +117,7 @@ footer a{color:#fff}footer p+p{margin-top:8px}
    <p class="note" id="heard" role="status">This is an example. Start over to enter your own family.</p>
    <div id="groups"></div>
   </form>
-  <div id="out"><h3 id="count" role="status"></h3><p class="note" id="stage"></p><ul id="list"></ul><div class="row" id="copyrow"><button class="btn alt" type="button" id="copy">Copy my list</button><span class="note" id="copied" role="status"></span></div></div>
+  <div id="out"><h3 id="count" role="status"></h3><p id="verdict"></p><p class="note" id="stage"></p><ul id="list"></ul><div class="row" id="copyrow"><button class="btn alt" type="button" id="copy">Copy my list</button><span class="note" id="copied" role="status"></span></div></div>
  </div>
 </div></section>
 
@@ -124,14 +125,14 @@ footer a{color:#fff}footer p+p{margin-top:8px}
 
 <section id="meaning"><div class="in cols">
  <div><h2>What Heritage American means here</h2>
- <p class="def">A Heritage American is an American who knows, documents and carries forward a family line tied to the settling, defense or building of the country.</p>
- <p class="sub">The measure is a documented connection to the American story. Each group sets its own rules about who may join.</p></div>
+ <p class="def">A Heritage American is an American who knows, documents and carries forward a family line that was here by 1890 and helped settle, defend or build the country.</p>
+ <p class="sub">One documented line is enough. Families who arrived after 1890 are outside this definition. Each group sets its own rules about who may join.</p></div>
  <ul class="ways">
   <li><strong>First nations</strong>Families whose line on this land came before the country itself.</li>
   <li><strong>Founding and settlement</strong>Colonial arrivals, Revolutionary patriots and territorial pioneers.</li>
   <li><strong>Endurance</strong>Descendants of people enslaved here before 1865, whose labor built much of the early nation.</li>
-  <li><strong>Service</strong>Families of those who fought in the wars that followed.</li>
-  <li><strong>Arrival and building</strong>Irish, Italian, German, Scottish and other communities that built towns, parishes and industries.</li>
+  <li><strong>Service</strong>Families here by 1890 whose members fought in the nation’s wars.</li>
+  <li><strong>Arrival and building</strong>Irish, German, Scottish, Italian and other families who came by 1890 and built towns, parishes and industries.</li>
  </ul>
 </div></section>
 
@@ -155,7 +156,8 @@ footer a{color:#fff}footer p+p{margin-top:8px}
  <details open><summary>Does a match mean I qualify?</summary><p>No. It means the answers you gave line up with the group’s general rule. The group reviews your documents and decides.</p></details>
  <details><summary>What if I only have a family story?</summary><p>Start with the newest generation and work back. Collect your own birth certificate, then your parents’ records, then theirs. Each document should name the generation before it.</p></details>
  <details><summary>Will a DNA test prove my line?</summary><p>It can point to relatives, but lineage societies generally want birth, marriage and death records that connect each generation. Ask the group’s registrar how it treats DNA.</p></details>
- <details><summary>What if my family arrived recently?</summary><p>Many heritage and service groups have no arrival date rule, and several are open to anyone who supports the mission. Choose your roots in the finder.</p></details>
+ <details><summary>What does the 1890 cutoff mean?</summary><p>On this site, Heritage American describes someone with at least one family line in this country in or before 1890. It is this site’s definition, not a rule used by the groups listed.</p></details>
+ <details><summary>What if my family arrived after 1890?</summary><p>That line is outside the definition used here. You may still have another line that fits, and many of the groups listed have no arrival date rule, so the finder will still show you where to look.</p></details>
  <details><summary>Can I join more than one group?</summary><p>Usually yes. One well documented line can support several applications, so keep copies of everything you order.</p></details>
  <details id="privacy"><summary>What happens to the answers I enter?</summary><p>They stay in your browser. This page does not send your family details to anyone, and it has no accounts.</p></details>
 </div></section>
@@ -170,6 +172,7 @@ const P=[
  {t:'Wars and service',c:[['rev','Revolutionary War'],['w1812','War of 1812'],['union','Civil War, Union side'],['legion','Family veteran, World War I or later']]},
  {t:'Roots and region',c:[['irish','Irish'],['scottish','Scottish'],['italian','Italian'],['german','German'],['oklahoma','Oklahoma before 1907'],['ellis','Arrived through New York']]},
  {t:'About you',c:[['catholic','Practicing Catholic'],['eagle','Eagle Scout']]},
+ {t:'When did your earliest line arrive?',one:1,c:[['a1','In or before 1890'],['a2','After 1890'],['a0','Not sure']]},
  {t:'How far back can you prove it?',one:1,c:[['p0','Family stories'],['p1','Back to grandparents'],['p2','Back to the ancestor']]}
 ];
 const names=Object.fromEntries(P.flatMap(g=>g.c));
@@ -205,6 +208,11 @@ let sel=new Set(['any','rev','irish','catholic','p1']);
 const LET='Dear Representative,\n\nI am writing as a constituent to ask you to support the American Heritage Fund, a five year pilot that would redirect 5% of existing federal diversity grant funding to established lineage, heritage and service organizations.\n\nThe fund would award scholarships and support historic preservation, archives, the care of veterans’ graves, civics education and youth programs. It would report publicly every year.\n\nThese organizations preserve the history of the families who settled, defended and built the country. I would welcome your position on this proposal.\n\nSincerely,\n';
 $('groups').innerHTML=P.map((g,i)=>`<fieldset><legend>${g.t}</legend><div class="chips">${g.c.map(([k,l])=>`<button type="button" class="chip" id="c-${k}" data-k="${k}" data-g="${i}">${l}</button>`).join('')}</div></fieldset>`).join('');
 const stage={p0:'Your next step: order your own birth certificate, then your parents’ records.',p1:'Your next step: find the record that names your grandparents’ parents.',p2:'Your next step: gather one record per generation and contact the group’s registrar.'};
+// lines that by their nature were here by 1890
+const EARLY=['native','mayflower','virginia','dutch','huguenot','enslaved','rev','w1812','union'];
+const verdict=()=>sel.has('a1')||EARLY.some(k=>sel.has(k))?'A line here by 1890 fits Heritage American as defined on this site.':sel.has('a2')?'A line that arrived after 1890 is outside Heritage American as defined on this site. Any groups below may still fit.':sel.size>1?'Heritage American here means a line in the country by 1890. Find your earliest arrival date to check.':'';
+// arrival year in the story; "1890s" could fall on either side, so it is left unset
+const arrival=t=>{const y=[...t.matchAll(/(?:came|come|arriv|immigrat|emigrat|settled|landed)[^.\d]{0,60}(1[5-9]\d\d|20\d\d)(?!\d)(s?)/g)].filter(m=>!(m[1]==='1890'&&m[2])).map(m=>+m[1]);return y.length?(Math.min(...y)<=1890?'a1':'a2'):''};
 const hits=()=>G.filter(g=>g.all.every(k=>sel.has(k))&&(!g.s||!(sel.has('man')||sel.has('woman'))||sel.has(g.s)));
 const tag=g=>g.open?'<span class="tag">No lineage papers</span>':g.c?'<span class="tag c">Varies by chapter</span>':'<span class="tag">Rule checked</span>';
 function draw(){
@@ -212,6 +220,7 @@ function draw(){
  const h=hits(),p=['p0','p1','p2'].find(k=>sel.has(k));
  $('count').textContent=h.length?`${h.length} ${h.length===1?'place':'places'} to look`:'Your matches will appear here';
  $('stage').textContent=h.length?(p?stage[p]:'Tell us how far back you can prove it to see your next step.'):sel.has('irish')?'The Irish groups listed here also ask for practicing Catholics. Add any other prompts that fit your family.':'Choose at least one prompt about your family, such as a war, a place or a community.';
+ $('verdict').textContent=verdict();
  $('list').innerHTML=h.map(g=>`<li><h3>${g.n}</h3>${tag(g)}<dl><dt>Who fits</dt><dd>${g.r}</dd><dt>Start with</dt><dd>${g.d}</dd></dl><a href="${g.u}">Visit ${g.n}</a></li>`).join('');
  $('copyrow').hidden=!h.length;$('copyrow').style.display=h.length?'':'none';$('copied').textContent='';
 }
@@ -220,9 +229,10 @@ $('groups').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
 $('form').addEventListener('submit',e=>{e.preventDefault();
  // drop clauses the visitor denies ("not Irish", "never served")
  const t=$('story').value.toLowerCase().split(/[.,;!?\n]|\bbut\b/).filter(s=>!/\b(not|no|never|isn.t|wasn.t|aren.t|weren.t|didn.t)\b/.test(s)).join(' . ');
- const f=W.filter(([,r])=>r.test(t)).map(x=>x[0]);
+ const f=W.filter(([,r])=>r.test(t)).map(x=>x[0]),a=arrival(t);
+ if(a){['a0','a1','a2'].forEach(k=>sel.delete(k));f.push(a)}
  P.slice(1,5).forEach(g=>g.c.forEach(c=>sel.delete(c[0])));f.forEach(k=>sel.add(k));draw();save();
- $('heard').textContent=f.length?'We picked up: '+f.map(k=>names[k]).join('; ')+'. Tap any prompt to correct it.':'We did not recognize a match in that text. Name a war, country or community, or tap the prompts below.';
+ $('heard').textContent=f.length?'We picked up: '+f.map(k=>k==='a1'?'Arrived in or before 1890':k==='a2'?'Arrived after 1890':names[k]).join('; ')+'. Tap any prompt to correct it.':'We did not recognize a match in that text. Name a war, country or community, or tap the prompts below.';
  if(f.length&&innerWidth<=820)$('out').scrollIntoView()});
 $('story').addEventListener('input',save);$('letter').addEventListener('input',save);
 $('clear').addEventListener('click',()=>{sel=new Set();$('story').value='';$('heard').textContent='Cleared. Write your story or tap the prompts below.';draw();save();$('story').focus()});
