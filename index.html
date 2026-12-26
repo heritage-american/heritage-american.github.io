@@ -67,7 +67,7 @@ fieldset{border:0;margin-top:24px}
 .go{margin-top:24px;justify-content:space-between}.go .btn:only-child{margin-left:auto}
 .answers{margin:12px 0}#verdict{font-weight:700;margin-bottom:16px}.who{margin-top:16px}#card>h3:not(#ask){margin-top:40px;font-size:24px;line-height:32px}#card>.sub{margin-top:4px}
 .cards{list-style:none}.cards li{padding:16px 0;border-bottom:1px solid #d8cdb4}.cards li:last-child{border:0}.cards p{margin-top:4px}.cards a{display:inline-block;margin-top:8px}h4{margin:0;font:700 18px/28px Manrope,sans-serif}.why{font-size:14px;line-height:20px;font-weight:600;color:var(--deep)}
-#tell{margin-top:16px;border:0}#tell textarea{margin-bottom:12px}[hidden]{display:none!important}
+#card textarea{margin:24px 0 0}.mine{margin-bottom:16px}.mine p{white-space:pre-wrap;overflow-wrap:anywhere}[hidden]{display:none!important}
 /* reveal */
 #line{padding-block:96px;text-align:center;background:var(--ink);color:var(--mist)}
 #line p{max-width:900px;margin:auto;font-size:48px;line-height:1.05;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
@@ -98,14 +98,13 @@ footer a{color:#fff}footer p+p{margin-top:8px}
 <main>
 <section id="top" class="print"><div class="in">
 <img src="man.jpg" width="1620" height="1195" alt="Ink print of a man in a gray suit and dark tie against a red block">
- <div class="lead"><h1>Heritage American</h1><h2>Find the American groups your family line opens to you.</h2><p>Answer five quick questions. See which groups fit, what they ask for and where to start.</p><a class="btn" href="#finder">Find my groups</a></div>
+ <div class="lead"><h1>Heritage American</h1><h2>Find the American groups your family line opens to you.</h2><p>Answer a few quick questions and write down what you know. See which groups fit, what they ask for and where to start.</p><a class="btn" href="#finder">Find my groups</a></div>
 </div></section>
 
 <section id="finder"><div class="in narrow">
  <h2>Find your place in the story</h2>
- <p class="sub">Five quick questions. Skip anything you do not know.</p>
+ <p class="sub">Five quick questions, then a place to write down everything you know. Skip anything you like.</p>
  <div id="out"><div id="progress"><p id="num"></p><div class="track"><div id="bar"></div></div></div><div id="card"></div></div>
- <details id="tell"><summary>Would you rather tell us in your own words?</summary><form id="form"><label for="story">Write what you know about your family</label><textarea id="story" rows="4" maxlength="1500" aria-describedby="heard" placeholder="My mother’s family were German farmers who came to Ohio in 1852. Another ancestor fought in the Civil War."></textarea><button class="btn" type="submit">Read my story</button><p class="note" id="heard" role="status"></p></form></details>
 </div></section>
 
 <section id="line"><p id="reveal">Every family line is a record of someone who came, served, built or endured. Find yours and carry it forward.</p></section>
@@ -158,7 +157,8 @@ const Q=[
  {q:'When did they get here?',h:'A guess is fine. Pick more than one if different sides came at different times.',c:[['e0','They were always here'],['e1','Before 1776'],['e2','1776 to 1890'],['a2','After 1890'],['enslaved','Brought here enslaved'],['dkwhen','I am not sure']]},
  {q:'Where in America did they settle?',h:'Add each state your family has lived in, as far back as you know.',s:1,c:[['dkwhere','I am not sure']]},
  {q:'Did anyone in your family serve in a war?',h:'Count anyone, on any side of the family. Include yourself.',c:[['rev','Revolutionary War'],['w1812','War of 1812'],['civil','Civil War'],['ww','World War I or II'],['later','Korea, Vietnam or later'],['served','I served'],['dkwar','No, or not sure']],w:'Another war? Write it in',p:'Mexican War'},
- {q:'What else fits you today?',h:'This finds groups you can enjoy now, whatever your family tree looks like.',c:[['involved','I want to get involved'],['learn','I want to learn my family history'],['catholic','I am Catholic'],['eagle','I was an Eagle Scout'],['rural','I live in a farm or rural area']],w:'Anything else? Write it in',p:'A trade, faith or hobby'}
+ {q:'What else fits you today?',h:'This finds groups you can enjoy now, whatever your family tree looks like.',c:[['involved','I want to get involved'],['learn','I want to learn my family history'],['catholic','I am Catholic'],['eagle','I was an Eagle Scout'],['rural','I live in a farm or rural area']],w:'Anything else? Write it in',p:'A trade, faith or hobby'},
+ {q:'Now write down everything you know',h:'Names, places, dates, jobs, wars, churches, the stories you heard growing up. Put it in any order. The more you write, the more we can match.',t:1,c:[]}
 ];
 const SIDE=[['union','Union'],['confed','Confederate']];
 // answers that only come from write ins or a typed story
@@ -219,19 +219,27 @@ const G=[
  {n:'Native Daughters of the Golden West',u:'https://www.ndgw.org/join/',s:'woman',open:1,w:[["st:California"]],r:'United States citizens 16 or older who live in California. You join through a local parlor.',d:'Find the parlor nearest you.'},
  {n:'Wreaths Across America',u:'https://www.wreathsacrossamerica.org',open:1,w:[["involved"]],r:'Volunteers place wreaths on veterans’ graves each December.',d:'Find a participating cemetery near you.'},
 ];
-const W=[['mexwar',/mexican([ -]american)? war|war with mexico/],['confed',/confedera/],['served',/\bi (served|was in the (army|navy|marines|air force|coast guard))|\bi.?a?m a veteran/],['english',/(?<!new )england|\benglish\b/],['ulster',/ulster/],['welsh',/welsh|\bwales\b/],['french',/french(?! and indian| huguenot)|\bfrance\b|quebec|acadian|cajun/],['norwegian',/norwegian|norway/],['swedish',/swedish|sweden|danish|denmark/],['polish',/polish|poland/],['czech',/czech|slovak|bohemia|moravia/],['jewish',/jewish|yiddish/],['mexican',/mexican(?!([ -]american)? war)|(?<!new |war with )mexico|tejano|hispanic|\bspain\b/],['chinese',/chinese|\bchina\b/],['black',/african.american|black american/],['rural',/\bgrange\b|\b(i|we) (farm|ranch)\b/],['rev',/revolution|patriot|continental army|valley forge|1776/],['mayflower',/mayflower|plymouth colony|pilgrim/],['virginia',/jamestown|colonial virginia|early virginia/],['dutch',/dutch|new netherland|new amsterdam/],['huguenot',/huguenot/],['enslaved',/enslaved|slavery|\bslaves?\b|freedmen/],['native',/native american|american indian|cherokee|choctaw|chickasaw|muscogee|\bcreek nation|seminole|navajo|sioux|lakota|ojibwe|apache|\btribe|tribal/],['w1812',/1812/],['union',/union (army|soldier|veteran|side)|fought for the union|civil war.{0,40}union/],['irish',/irish|ireland|county (cork|kerry|mayo|clare|galway|donegal)|dublin/],['scottish',/scottish|scotland|highland|\bscots?\b/],['italian',/italian|italy|sicil|naples/],['german',/german|bavaria|prussia/],['ellis',/ellis island|castle garden/],['catholic',/catholic/],['eagle',/eagle scout/],['e1',/colonial (settler|america|times|era)|colonist|\b1[67]00s|french and indian war/],['ww',/world war|\bww ?(1|2|i|ii)\b/],['later',/vietnam|korean war|gulf war|\biraq\b|afghanistan/],['civil',/civil war/],['black',/\bafrica\b/]];
+const W=[['mexwar',/mexican([ -]american)? war|war with mexico/],['confed',/confedera/],['served',/\bi (served|was in the (army|navy|marines|air force|coast guard))|\bi.?a?m a veteran/],['english',/(?<!new )england|\benglish\b/],['ulster',/ulster/],['welsh',/welsh|\bwales\b/],['french',/french(?! and indian| huguenot)|\bfrance\b|quebec|acadian|cajun/],['norwegian',/norwegian|norway/],['swedish',/swedish|sweden|danish|denmark/],['polish',/polish|poland/],['czech',/czech|slovak|bohemia|moravia/],['jewish',/jewish|yiddish/],['mexican',/mexican(?!([ -]american)? war)|(?<!new |war with )mexico|tejano|hispanic|\bspain\b/],['chinese',/chinese|\bchina\b/],['black',/african.american|black american/],['rural',/\bgrange\b|\b(i|we) (farm|ranch)\b/],['rev',/revolution|patriot|continental army|valley forge|1776/],['mayflower',/mayflower|plymouth colony|pilgrim/],['virginia',/jamestown|colonial virginia|early virginia/],['dutch',/dutch|new netherland|new amsterdam/],['huguenot',/huguenot/],['enslaved',/enslaved|slavery|\bslaves?\b|freedmen/],['native',/native american|american indian|cherokee|choctaw|chickasaw|muscogee|\bcreek nation|seminole|navajo|sioux|lakota|ojibwe|apache|\btribe|tribal/],['w1812',/1812/],['union',/union (army|soldier|veteran|side)|fought for the union|civil war.{0,40}union/],['irish',/irish|ireland|county (cork|kerry|mayo|clare|galway|donegal)|dublin/],['scottish',/scottish|scotland|highland|\bscots?\b/],['italian',/italian|italy|sicil|naples/],['german',/german|bavaria|prussia/],['ellis',/ellis island|castle garden/],['catholic',/catholic/],['eagle',/eagle scout/],['e1',/colonial (settler|america|times|era)|colonist|\b1[67]00s|french and indian war/],['ww',/world war|\bww ?(1|2|i|ii)\b/],['later',/vietnam|korean war|gulf war|\biraq\b|afghanistan/],['civil',/civil war/],['black',/(?<!north |south )\bafrica\b/]];
 const EARLY=['native','e0','e1','e2','enslaved','mayflower','virginia','huguenot','rev','w1812','mexwar','civil','union','confed'];
 const FROM=['german','english','irish','scottish','italian','mexican','polish','black','native','ulster','welsh','french','dutch','norwegian','swedish','czech','jewish','chinese'];
 const NONE=/^dk/;
-let sel=new Set(),own=[],step=0,who='all';
+let sel=new Set(),own=[],step=0,who='all',story='',told=[];
 const esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const look=o=>'https://duckduckgo.com/?q='+encodeURIComponent(o);
 // drop clauses the visitor denies ("not Irish", "never served") and settle names that overlap
 const clean=x=>x.toLowerCase().replace(/scot(s|ch).?irish|northern ireland/g,'ulster').replace(/pennsylvania dutch/g,'german').split(/[.,;!?\n]|\bbut\b/).filter(s=>!/\b(not|no|never|isn.t|wasn.t|aren.t|weren.t|didn.t)\b/.test(s)).join(' . ');
-const words=t=>W.filter(([,r])=>r.test(t)).map(x=>x[0]);
+// where someone fought is not where the family came from
+const WENT=/\b(fought|served|stationed|deployed|wounded|killed|captured|overseas|landed)\b[^.]{0,40}?\b(in|at|near|across|to)\s+(the\s+)?(north\s+)?(germany|france|italy|england|africa|china|mexico|scotland|ireland|poland)\b/g;
+const words=t=>{const home=t.replace(WENT,' ');return W.filter(([k,r])=>r.test(FROM.includes(k)?home:t)).map(x=>x[0])};
 const states=t=>STATES.filter(s=>s==='Washington'?/washington state|state of washington/.test(t):s==='Virginia'?/(?<!west )\bvirginia\b/.test(t):new RegExp('\\b'+s.toLowerCase()+'\\b').test(t)).map(s=>'st:'+s);
 // arrival years in the story; "1890s" could fall on either side, so it is left unset
-const arrival=t=>[...t.matchAll(/(?:came|come|arriv|immigrat|emigrat|settled|landed)[^.\d]{0,60}(1[5-9]\d\d|20\d\d)(?!\d)(s?)/g)].filter(m=>!(m[1]==='1890'&&m[2])).map(m=>+m[1]<1776?'e1':+m[1]<=1890?'e2':'a2');
+const arrival=t=>[...t.matchAll(/(?:came(?! home| back)|come|arriv|immigrat|emigrat|settled|landed(?! (?:at|on|in) (?:normandy|omaha|utah)))[^.\d]{0,60}(1[5-9]\d\d|20\d\d)(?!\d)(s?)/g)].filter(m=>!(m[1]==='1890'&&m[2])).map(m=>+m[1]<1776?'e1':+m[1]<=1890?'e2':'a2');
+// a state named beside a year up to 1890 places the family here by then
+const here=t=>states(t).flatMap(k=>{const n=names[k].toLowerCase(),y='(1[67]\\d\\d|18[0-8]\\d|1890)(?![\\ds])';const m=t.match(new RegExp('\\b'+n+'\\b[^.\\d]{0,40}'+y))||t.match(new RegExp('\\b'+y+'[^.\\d]{0,40}\\b'+n+'\\b'));return m?[+m[1]<1776?'e1':'e2']:[]});
+const read=x=>{const t=clean(x);return [...new Set([...words(t),...states(t),...arrival(t),...here(t)])]};
+// refresh only what the written history added, never what was tapped
+const absorb=()=>{told.forEach(k=>sel.delete(k));told=read(story).filter(k=>!sel.has(k));if(told.some(k=>k==='union'||k==='confed')&&!sel.has('civil')&&!told.includes('civil'))told.push('civil');told.forEach(k=>sel.add(k))};
+const heard=()=>{const f=read(story);return f.length?'We picked up: '+f.map(k=>names[k]).join(', ')+'.':story.trim().length>40?'Nothing matched yet. Try adding a country, a state, a war or a year.':''};
 const facts=()=>{const k=new Set(sel);if(k.has('civil')&&!k.has('union')&&!k.has('confed')){k.add('union');k.add('confed')}if(k.has('e0'))k.add('native');if(!own.length&&![...sel].some(x=>!NONE.test(x))){k.add('learn');k.add('involved')}return k};
 const match=()=>{const k=facts(),late=k.has('a2')&&!EARLY.some(x=>k.has(x));return G.flatMap(g=>{if(late&&!g.open&&g.w[0][0].startsWith('st:'))return[];const w=g.w.find(a=>a.every(x=>k.has(x)));return w&&(who==='all'||!g.s||g.s===who)?[{...g,why:w}]:[]})};
 const why=w=>w.map(x=>x==='native'&&!sel.has('native')?names.e0:(x==='union'||x==='confed')&&!sel.has(x)?'Civil War':names[x]).join(' and ');
@@ -241,14 +249,13 @@ const searches=()=>{const m=G.filter(g=>g.w.some(a=>a.every(x=>facts().has(x))))
   ...[...sel].filter(k=>k.startsWith('st:')).map(k=>[names[k]+' pioneer and family history',names[k]+' genealogical society first families pioneer program'])]};
 const verdict=()=>{const k=facts();return EARLY.some(x=>k.has(x))?'Your answers fit Heritage American as defined on this site: a family line here by 1890.':sel.has('a2')?'The line you described came after 1890, which is outside Heritage American as defined on this site. Another line may fit, and the groups below may still welcome you.':'Heritage American here means a family line in the country by 1890. Finding when your first ancestor arrived will settle it.'};
 const chip=([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${sel.has(k)}">${esc(l)}</button>`;
-const save=()=>self.claude?.hot?.snapshot(()=>({sel:[...sel],own,step,who,story:$('story').value}));
+const save=()=>self.claude?.hot?.snapshot(()=>({sel:[...sel],own,step,who,story,told}));
 const card=g=>`<li><h4>${g.n}</h4>${g.why.some(x=>sel.has(x)||x==='native'||sel.has('civil')&&(x==='union'||x==='confed'))?`<p class="why">Because you said: ${esc(why(g.why))}</p>`:''}<p>${g.r}</p><p><strong>First step:</strong> ${g.d}</p>${g.c?`<p class="note">${g.c===2?'We could not confirm this rule on the group’s own site. Ask them.':'Rules vary by chapter.'}</p>`:''}<a href="${g.u}">Visit ${g.n}</a></li>`;
 const block=(t,h,l)=>l.length?`<h3>${t}</h3><p class="sub">${h}</p><ul class="cards">${l.join('')}</ul>`:'';
 function draw(focus){
  const done=step>=Q.length,x=Q[step];
  $('bar').style.transform=`scaleX(${Math.min(step+1,Q.length)/Q.length})`;$('progress').hidden=done;
  $('num').textContent=done?'':`Question ${step+1} of ${Q.length}`;
- $('tell').hidden=step>0;
  if(!done){
   const more=[...sel].filter(k=>step===2?k.startsWith('st:'):names[k]&&!Q.some(q=>q.c.some(c=>c[0]===k))&&!k.startsWith('st:')&&k!=='union'&&k!=='confed'&&(step===3?k==='mexwar':step===0&&k!=='mexwar'));
   const mine=own.filter(o=>o.step===undefined);
@@ -258,14 +265,15 @@ function draw(focus){
   (step===3&&sel.has('civil')?`<div class="follow"><p><strong>Which side in the Civil War?</strong> Skip this if you do not know.</p><div class="chips">${SIDE.map(chip).join('')}</div></div>`:'')+
   (more.length||(x.w&&mine.length)?`<div class="chips picked">${more.map(k=>`<button type="button" class="chip" data-drop="${k}" aria-pressed="true" aria-label="Remove ${esc(names[k])}">${esc(names[k])} &times;</button>`).join('')}${x.w?mine.map(o=>`<button type="button" class="chip" data-own="${esc(o)}" aria-pressed="true" aria-label="Remove ${esc(o)}">${esc(o)} &times;</button>`).join(''):''}</div>`:'')+
   (x.w?`<label class="ownl" for="own">${x.w}</label><div class="write"><input id="own" type="text" maxlength="60" autocomplete="off" placeholder="${x.p}"><button class="btn alt" type="button" id="add">Add</button></div>`:'')+
-  `<p class="note" id="said" role="status"></p><div class="row go">${step?'<button class="btn alt" type="button" id="back">Back</button>':''}<button class="btn" type="button" id="next"></button></div>`;
+  (x.t?`<label class="vh" for="story">Your family history</label><textarea id="story" rows="10" maxlength="8000" aria-describedby="said keep" placeholder="My grandmother Rose was born in Ohio in 1912. Her people were German farmers who came over in 1852. Grandpa always said one of his side fought in the Civil War...">${esc(story)}</textarea><p class="note" id="keep">This stays in your browser. We do not receive it. You can copy it with your results.</p>`:'')+
+  `<p class="note" id="said" role="status">${x.t?esc(heard()):''}</p><div class="row go">${step?'<button class="btn alt" type="button" id="back">Back</button>':''}<button class="btn" type="button" id="next"></button></div>`;
   label();
  }else{
   const m=match(),s=searches(),line=m.filter(g=>!g.open),open=m.filter(g=>g.open);
   const ans=[...sel].filter(k=>!NONE.test(k)).map(k=>names[k]).concat(own);
   $('card').innerHTML=`<h3 id="ask" tabindex="-1">${m.length?`${m.length} ${m.length===1?'place':'places'} to look`:'Here is where to begin'}</h3>
   <p class="answers">${ans.length?`<strong>You told us:</strong> ${esc(ans.join(', '))}`:'You were not sure yet, and that is fine. Most people start there.'}</p>
-  <p id="verdict">${verdict()}</p>
+  <p id="verdict">${verdict()}</p>${story.trim()?`<details class="mine"><summary>What you wrote</summary><p>${esc(story)}</p></details>`:''}
   <div class="row"><button class="btn alt" type="button" id="back">Change my answers</button><button class="btn alt" type="button" id="copy">Copy my list</button><button class="btn alt" type="button" id="again">Start over</button></div><p class="note" id="said" role="status"></p>
   <div class="row who" role="group" aria-label="Which groups to show"><span>Show:</span>${[['all','All groups'],['man','Open to men'],['woman','Open to women']].map(([k,l])=>`<button type="button" class="chip" data-who="${k}" aria-pressed="${who===k}">${l}</button>`).join('')}</div>
   ${block('Your family may qualify you','These ask for proof of a family line, a faith or service. A match means it is worth checking, not that you are in.',line.map(card))}
@@ -275,7 +283,7 @@ function draw(focus){
  }
  if(focus){$('finder').scrollIntoView();$('ask').focus({preventScroll:true})}
 }
-const label=()=>{const x=Q[step],any=x.c.some(c=>sel.has(c[0]))||(x.s&&[...sel].some(k=>k.startsWith('st:')))||(x.w&&own.length&&step===0),n=$('next');if(n)n.textContent=step===Q.length-1?'See my groups':any?'Next':'Skip'};
+const label=()=>{const x=Q[step],any=x.c.some(c=>sel.has(c[0]))||(x.s&&[...sel].some(k=>k.startsWith('st:')))||(x.w&&own.length&&step===0)||(x.t&&story.trim()),n=$('next');if(n)n.textContent=step===Q.length-1?'See my groups':any?'Next':'Skip'};
 const say=t=>{const s=$('said');if(s)s.textContent=t};
 const pick=k=>{const x=Q[step],on=sel.has(k);if(on)sel.delete(k);else{if(NONE.test(k))x.c.forEach(c=>sel.delete(c[0]));else x.c.forEach(c=>NONE.test(c[0])&&sel.delete(c[0]));sel.add(k)}if(!sel.has('civil')){sel.delete('union');sel.delete('confed')}};
 function add(){
@@ -290,24 +298,22 @@ $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else if(d.own!==undefined){own=own.filter(o=>o!==d.own);draw();say('Removed '+d.own+'.');save()}
  else if(d.who){who=d.who;draw();$('card').querySelector(`[data-who="${who}"]`).focus();save()}
  else if(b.id==='add')add();
- else if(b.id==='next'){if($('own')?.value.trim())add();step++;draw(1);save()}
+ else if(b.id==='next'){if($('own')?.value.trim())add();if(Q[step].t)absorb();step++;draw(1);save()}
  else if(b.id==='back'){step=step>=Q.length?0:step-1;draw(1);save()}
- else if(b.id==='again'){sel=new Set();own=[];step=0;who='all';$('story').value='';$('heard').textContent='';draw(1);save()}
+ else if(b.id==='again'){sel=new Set();own=[];step=0;who='all';story='';told=[];draw(1);save()}
  else if(b.id==='copy')copy();
 });
 $('card').addEventListener('change',e=>{if(e.target.id==='state'&&e.target.value){sel.delete('dkwhere');sel.add('st:'+e.target.value);const v=e.target.value;draw();say('Added '+v+'. Choose another if you like.');$('state').focus();save()}});
 $('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='own'){e.preventDefault();add()}});
-$('form').addEventListener('submit',e=>{e.preventDefault();const t=clean($('story').value),f=[...new Set([...words(t),...states(t),...arrival(t)])];
- if(!f.length){$('heard').textContent='We did not catch a country, state, war or year in that. Add one, or answer the questions above.';return}
- sel=new Set(f);own=[];if(sel.has('union')||sel.has('confed'))sel.add('civil');$('heard').textContent='';step=Q.length;draw(1);save()});
-$('story').addEventListener('input',save);
-async function copy(){const t=match().map(g=>`${g.n}\n${g.r}\nFirst step: ${g.d}\n${g.u}`).concat(searches().map(([t,q])=>`${t}\n${look(q)}`)).join('\n\n');try{await navigator.clipboard.writeText(t);say('Copied.')}catch{say('Copy was blocked by your browser.')}}
+let wait;
+$('card').addEventListener('input',e=>{if(e.target.id!=='story')return;story=e.target.value;label();clearTimeout(wait);wait=setTimeout(()=>{if($('story'))say(heard());save()},500)});
+async function copy(){const t=match().map(g=>`${g.n}\n${g.r}\nFirst step: ${g.d}\n${g.u}`).concat(searches().map(([t,q])=>`${t}\n${look(q)}`)).concat(story.trim()?['What I know about my family\n'+story.trim()]:[]).join('\n\n');try{await navigator.clipboard.writeText(t);say('Copied.')}catch{say('Copy was blocked by your browser.')}}
 $('reveal').innerHTML=$('reveal').textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
 const spans=[...document.querySelectorAll('#reveal span')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=spans.indexOf(e.target);setTimeout(()=>e.target.classList.add('on'),(i%8)*60);io.unobserve(e.target)}}),{rootMargin:'0px 0px -30% 0px'});
 spans.forEach(w=>io.observe(w));
 document.querySelector('[href="#privacy"]').addEventListener('click',()=>{$('privacy').open=true});
-const start=d=>{if(d?.sel){sel=new Set(d.sel);own=d.own||[];step=d.step||0;who=d.who||'all'}$('story').value=d?.story??'';draw()};
+const start=d=>{if(d?.sel){sel=new Set(d.sel);own=d.own||[];step=d.step||0;who=d.who||'all';story=d.story||'';told=d.told||[]}draw()};
 start();self.claude?.hot?.ready?.(d=>d?.sel&&start(d));
 }
 </script>
