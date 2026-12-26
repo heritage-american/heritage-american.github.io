@@ -67,7 +67,15 @@ fieldset{border:0;margin-top:24px}
 .go{margin-top:24px;justify-content:space-between}.go .btn:only-child{margin-left:auto}
 .answers{margin:12px 0}#verdict{font-weight:700;margin-bottom:16px}.who{margin-top:16px}#card>h3:not(#ask){margin-top:40px;font-size:24px;line-height:32px}#card>.sub{margin-top:4px}
 .cards{list-style:none}.cards li{padding:16px 0;border-bottom:1px solid #d8cdb4}.cards li:last-child{border:0}.cards p{margin-top:4px}.cards a{display:inline-block;margin-top:8px}h4{margin:0;font:700 18px/28px Manrope,sans-serif}.why{font-size:14px;line-height:20px;font-weight:600;color:var(--deep)}
-#card textarea{margin:24px 0 0}.mine{margin-bottom:16px}.mine p{white-space:pre-wrap;overflow-wrap:anywhere}[hidden]{display:none!important}
+#card textarea{margin:24px 0 0}#card .notebox textarea{margin:12px 0}.links{display:flex;flex-wrap:wrap;gap:4px 16px}
+#erase{border:0;background:none;padding:8px 4px;color:var(--blue);font:600 14px/20px Manrope,sans-serif;text-decoration:underline;cursor:pointer}#welcome{margin:0 0 16px}
+.top{list-style:none;counter-reset:n;margin-top:8px}.top>li{counter-increment:n;display:grid;grid-template-columns:40px minmax(0,1fr);border-bottom:1px solid #d8cdb4}.top>li:last-child{border:0}.top>li::before{content:counter(n);font:700 30px/36px "Courier Prime",Courier,monospace;color:var(--blue);padding-top:12px}
+.plan{list-style:none;margin-top:12px}.plan li{padding:8px 0}.plan label{display:flex;gap:12px;font-weight:500;cursor:pointer}.plan input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--blue)}.plan a{display:inline-block;margin-left:36px;padding:4px 0}.plan input:checked+span{text-decoration:line-through;color:var(--soft)}
+.notebox{margin-top:40px;padding:16px;background:var(--mist);border:1px solid var(--ink);border-radius:4px}.notebox h3{font-size:24px;line-height:32px}.notebox label{display:block;margin-top:16px}.notebox .write:has(select){margin-top:8px}
+.rest{margin-top:24px;border:0}.rest h3{margin-top:16px;font-size:24px;line-height:32px}.last{margin-top:24px}#print,#share{text-align:center}
+.why90{margin-top:48px}.why90 h3{font-size:30px;line-height:36px}.why90 ol{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}.why90 li{border-top:0;text-wrap:pretty}.why90 li strong{display:block;font:700 24px/32px "Courier Prime",Courier,monospace;color:var(--blue);margin-bottom:8px}
+@media print{nav,#top,#line,#meaning,#policy,#faq,footer,.skip,.row,.notebox,.rest,#said,#welcome,#finder>.in>h2,#finder>.in>.sub{display:none!important}body,.print,#out{background:#fff}section{padding:0}#out{border:0;padding:0;margin:0}.top>li,.plan li,.cards li{break-inside:avoid}.links a::after,.plan a::after{content:" " attr(href);font-size:12px;word-break:break-all}.links{display:block}.links a{display:block}#card textarea{display:none}}
+.mine{margin-bottom:16px}.mine p{white-space:pre-wrap;overflow-wrap:anywhere}[hidden]{display:none!important}
 /* reveal */
 #line{padding-block:96px;text-align:center;background:var(--ink);color:var(--mist)}
 #line p{max-width:900px;margin:auto;font-size:48px;line-height:1.05;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
@@ -104,7 +112,7 @@ footer a{color:#fff}footer p+p{margin-top:8px}
 <section id="finder"><div class="in narrow">
  <h2>Find your place in the story</h2>
  <p class="sub">Five quick questions, then a place to write down everything you know. Skip anything you like.</p>
- <div id="out"><div id="progress"><p id="num"></p><div class="track"><div id="bar"></div></div></div><div id="card"></div></div>
+ <div id="out"><p class="note" id="welcome" hidden>Welcome back. Your answers were saved on this device. <button type="button" id="erase">Erase them</button></p><div id="progress"><p id="num"></p><div class="track"><div id="bar"></div></div></div><div id="card"></div></div>
 </div></section>
 
 <section id="line"><p id="reveal">Every family line is a record of someone who came, served, built or endured. Find yours and carry it forward.</p></section>
@@ -120,6 +128,13 @@ footer a{color:#fff}footer p+p{margin-top:8px}
   <li><strong>Service</strong>Families here by 1890 whose members fought in the nation’s wars.</li>
   <li><strong>Arrival and building</strong>Irish, German, Scottish, Italian and other families who came by 1890 and built towns, parishes and industries.</li>
  </ul>
+</div><div class="in why90" id="why"><h3>Why 1890</h3><p class="sub">Four changes came close together, and they mark the end of one American era and the start of another.</p>
+ <ol>
+  <li><strong>1889 and 1890</strong>Americans organized around ancestry. The Sons of the American Revolution formed in 1889. <a href="https://www.dar.org/">The Daughters</a> followed in 1890.</li>
+  <li><strong>1890</strong>The frontier closed. The Census Bureau reported that <a href="https://www.census.gov/dataviz/visualizations/001/">a frontier line could no longer be drawn</a>.</li>
+  <li><strong>1891 and 1892</strong>Immigration became a federal job. Congress took charge in 1891, and <a href="https://www.nps.gov/elis/learn/historyculture/index.htm">Ellis Island</a> opened on January&nbsp;1,&nbsp;1892.</li>
+  <li><strong>The 1890s</strong>The places people came from changed. Arrivals shifted from northern and western Europe toward southern and eastern Europe.</li>
+ </ol>
 </div></section>
 
 <section id="policy"><div class="in cols">
@@ -140,10 +155,10 @@ footer a{color:#fff}footer p+p{margin-top:8px}
  <details open><summary>Does a match mean I qualify?</summary><p>No. It means the answers you gave line up with the group’s general rule. The group reviews your documents and decides.</p></details>
  <details><summary>What if I only have a family story?</summary><p>Start with the newest generation and work back. Collect your own birth certificate, then your parents’ records, then theirs. Each document should name the generation before it.</p></details>
  <details><summary>Will a DNA test prove my line?</summary><p>It can point to relatives, but lineage societies generally want birth, marriage and death records that connect each generation. Ask the group’s registrar how it treats DNA.</p></details>
- <details><summary>What does the 1890 cutoff mean?</summary><p>On this site, Heritage American describes someone with at least one family line in this country in or before 1890. It is this site’s definition, not a rule used by the groups listed.</p></details>
+ <details><summary>What does the 1890 cutoff mean?</summary><p>On this site, Heritage American describes someone with at least one family line in this country in or before 1890. It is this site’s definition, not a rule used by the groups listed. <a href="#why">See why 1890</a>.</p></details>
  <details><summary>What if my family arrived after 1890?</summary><p>That line is outside the definition used here. You may still have another line that fits, and many of the groups listed have no arrival date rule, so the finder will still show you where to look.</p></details>
  <details><summary>Can I join more than one group?</summary><p>Usually yes. One well documented line can support several applications, so keep copies of everything you order.</p></details>
- <details id="privacy"><summary>What happens to the answers I enter?</summary><p>They stay in your browser. This page does not send your family details to anyone, and it has no accounts. If you press a search link those words go to the search site DuckDuckGo.</p></details>
+ <details id="privacy"><summary>What happens to the answers I enter?</summary><p>They are saved on your own device so you can come back to them. This page does not send your family details to anyone, and it has no accounts. Choose Start over and erase to remove them, which is a good idea on a shared computer. If you press a search link those words go to the search site DuckDuckGo.</p></details>
 </div></section>
 </main>
 <footer><div class="in"><p>Independent guide. Not affiliated with or endorsed by the groups listed. Rules were checked in December 2026 and can change, so confirm with each group before you apply.</p><p><a href="#privacy">Privacy</a> &nbsp; <a href="#top">Back to top</a></p></div></footer>
@@ -249,12 +264,40 @@ const searches=()=>{const m=G.filter(g=>g.w.some(a=>a.every(x=>facts().has(x))))
   ...[...sel].filter(k=>k.startsWith('st:')).map(k=>[names[k]+' pioneer and family history',names[k]+' genealogical society first families pioneer program'])]};
 const verdict=()=>{const k=facts();return EARLY.some(x=>k.has(x))?'Your answers fit Heritage American as defined on this site: a family line here by 1890.':sel.has('a2')?'The line you described came after 1890, which is outside Heritage American as defined on this site. Another line may fit, and the groups below may still welcome you.':'Heritage American here means a family line in the country by 1890. Finding when your first ancestor arrived will settle it.'};
 const chip=([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${sel.has(k)}">${esc(l)}</button>`;
-const save=()=>self.claude?.hot?.snapshot(()=>({sel:[...sel],own,step,who,story,told}));
-const card=g=>`<li><h4>${g.n}</h4>${g.why.some(x=>sel.has(x)||x==='native'||sel.has('civil')&&(x==='union'||x==='confed'))?`<p class="why">Because you said: ${esc(why(g.why))}</p>`:''}<p>${g.r}</p><p><strong>First step:</strong> ${g.d}</p>${g.c?`<p class="note">${g.c===2?'We could not confirm this rule on the group’s own site. Ask them.':'Rules vary by chapter.'}</p>`:''}<a href="${g.u}">Visit ${g.n}</a></li>`;
+// chapter finders, checked on each group's own site
+const LOC={"Sons of the American Revolution":"https://www.sar.org/find-your-contact/","General Society of Mayflower Descendants":"https://themayflowersociety.org/about/contact-your-member-society/","General Society of the War of 1812":"https://gswar1812.org/state-societies/","United States Daughters of 1812":"https://www.usdaughters1812.org/states-and-chapters/","Society of Colonial Wars":"https://gscw.org/state-societies/","Knights of Columbus":"https://www.kofc.org/get-involved/find-a-council/","Order Sons and Daughters of Italy in America":"https://osdia.org/find-a-lodge/","Sons of The American Legion":"https://mylegion.org/PersonifyEbusiness/Find-a-Post","The American Legion":"https://mylegion.org/PersonifyEbusiness/Find-a-Post","American Legion Auxiliary":"https://www.legion-aux.org/about/department-state-headquarters","Sons of Norway":"https://www.sofn.com/join-a-lodge/","Chinese American Citizens Alliance":"https://www.cacanational.org/get-involved/lodges","National Grange":"https://members.nationalgrange.org/find-a-grange","Native Sons of the Golden West":"https://nsgw.org/parlors-location/","Native Daughters of the Golden West":"https://www.ndgw.org/parlors/","Sons of Utah Pioneers":"https://www.sup1847.com/chapter-list","Daughters of Utah Pioneers":"https://isdup.org/leadership/companies-and-camps/","Veterans of Foreign Wars":"https://www.vfw.org/find-a-post","Wreaths Across America":"https://www.wreathsacrossamerica.org/About/LocationAndGroupSearch","Ancient Order of Hibernians":"https://aoh.com/aoh-directory/","Ladies Ancient Order of Hibernians":"https://ladiesaoh.com/state-contacts/","Sons of Confederate Veterans":"https://scv.org/contact-a-recruiter/","Afro-American Historical and Genealogical Society":"https://www.aahgs.org/content.aspx?page_id=225&club_id=623005"};
+// places to search or enroll rather than groups to write to
+const TOOLS=['FamilySearch','JewishGen','Statue of Liberty and Ellis Island passenger search','Tribal enrollment'];
+const PAPERLESS=['catholic','eagle','served'];
+const SITE='https://heritage-american.github.io/';
+let wait,ticks=[],armed=false,back=false;
+// the strongest reasons first: named service, then a named place or arrival, then shared roots
+const score=g=>{const k=g.why[0],hit=x=>sel.has(x);let n=k==='served'?7:k==='rev'?7:k==='union'||k==='confed'?(hit(k)?6:3):['w1812','mexwar','mayflower','enslaved','native','virginia','dutch','huguenot','eagle'].includes(k)?6:g.why.length>1?5:k==='ww'||k==='later'?5:k==='catholic'?4:k.startsWith('st:')?4:k==='e1'||k==='irish'?2:3;return n-(g.c===2?1:0)-(/invitation/.test(g.r)?1:0)};
+// one slot per reason; a men's and a women's group for the same reason share it
+const best=m=>{const slots=[];[...m].sort((a,b)=>score(b)-score(a)).forEach(g=>{const s=slots.find(x=>x[0].why.join()===g.why.join());if(!s)slots.push([g]);else if(s.length===1&&s[0].s&&g.s&&s[0].s!==g.s)s.push(g)});
+ const top=slots.slice(0,3);if(top.length===3&&!top.some(s=>s[0].open)){const o=slots.slice(3).find(s=>s[0].open&&!TOOLS.includes(s[0].n));if(o)top[2]=o}return top};
+const plan=top=>{const all=top.flat(),line=all.some(g=>!g.open&&!PAPERLESS.includes(g.why[0]))||!all.length||sel.has('learn')||![...sel].some(k=>!NONE.test(k)),talk=all.filter(g=>!TOOLS.includes(g.n)),p=[];
+ if(line)p.push(['birth','Order your own full birth certificate. It names your parents.','https://www.cdc.gov/nchs/w2w/index.htm','Where to order in each state'],['parents','Find the birth and marriage records of the parent on that side, then of that grandparent. Each one should name the generation before.'],['ask','Call your oldest relative. Ask for full names, towns, dates and any family Bible, letters or photos.'],['census','Look the family up in old census records, one decade at a time.','https://www.familysearch.org/en/search/','Search free at FamilySearch']);
+ if(['rev','w1812','mexwar','union','confed'].some(k=>sel.has(k)))p.push(['service','Request the military service or pension file.','https://www.archives.gov/veterans/military-service-records','Start at the National Archives']);
+ // the military file is already its own step
+ all.filter(g=>!(p.some(x=>x[0]==='service')&&/^(Request the veteran|Look for a pension)/.test(g.d))).forEach(g=>p.push(['d:'+g.n,`${g.n}: ${g.d}`]));
+ if(talk.length)p.push(['write','Write to a local chapter. This site has a note you can copy.'],['meet','Go to one meeting or event and bring someone with you.']);
+ return p};
+const note=n=>{const f=[...sel].filter(k=>!NONE.test(k)&&!['involved','learn'].includes(k)).map(k=>names[k]).concat(own);return `Hello,\n\nI am interested in ${n} and would like to know how to take part.${f.length?`\n\nWhat I know about my background so far: ${f.join(', ')}.`:''}\n\nCould you tell me who welcomes new members near me, which records you need to see, and when your next meeting or event is?\n\nI live in: [your town and state]\n\nThank you,\n[your name]`};
+const mail=()=>{const a=$('mail');if(a)a.href='mailto:?subject='+encodeURIComponent('Interested in '+$('to').value)+'&body='+encodeURIComponent($('note').value)};
+const put=async(t,ok)=>{try{await navigator.clipboard.writeText(t);say(ok)}catch{say('Copy was blocked by your browser. Select the text and copy it yourself.')}};
+async function share(){const text='I am looking into our family history. This free quiz shows which American heritage groups a family may fit. Try it and tell me what you know about our side.';
+ if(navigator.share){try{await navigator.share({title:'Heritage American',text,url:SITE});return}catch(e){if(e.name==='AbortError')return}}
+ put(text+'\n'+SITE,'Message copied. Paste it into a text or email to your relative. It does not include your answers.')}
+const KEY='heritage-american';
+const wipe=()=>{try{localStorage.removeItem(KEY)}catch{}};
+const save=()=>{const d={sel:[...sel],own,step,who,story,told,ticks};try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}self.claude?.hot?.snapshot(()=>d)};
+const card=g=>`<li><h4>${g.n}</h4>${g.why.some(x=>sel.has(x)||x==='native'||sel.has('civil')&&(x==='union'||x==='confed'))?`<p class="why">Because you said: ${esc(why(g.why))}</p>`:''}<p>${g.r}</p><p><strong>First step:</strong> ${g.d}</p>${g.c?`<p class="note">${g.c===2?'We could not confirm this rule on the group’s own site. Ask them.':'Rules vary by chapter.'}</p>`:''}<p class="links">${LOC[g.n]?`<a href="${esc(LOC[g.n])}">Find one near you</a>`:''}<a href="${g.u}">Visit ${g.n}</a></p></li>`;
 const block=(t,h,l)=>l.length?`<h3>${t}</h3><p class="sub">${h}</p><ul class="cards">${l.join('')}</ul>`:'';
 function draw(focus){
  const done=step>=Q.length,x=Q[step];
  $('bar').style.transform=`scaleX(${Math.min(step+1,Q.length)/Q.length})`;$('progress').hidden=done;
+ $('welcome').hidden=!back;
  $('num').textContent=done?'':`Question ${step+1} of ${Q.length}`;
  if(!done){
   const more=[...sel].filter(k=>step===2?k.startsWith('st:'):names[k]&&!Q.some(q=>q.c.some(c=>c[0]===k))&&!k.startsWith('st:')&&k!=='union'&&k!=='confed'&&(step===3?k==='mexwar':step===0&&k!=='mexwar'));
@@ -265,24 +308,31 @@ function draw(focus){
   (step===3&&sel.has('civil')?`<div class="follow"><p><strong>Which side in the Civil War?</strong> Skip this if you do not know.</p><div class="chips">${SIDE.map(chip).join('')}</div></div>`:'')+
   (more.length||(x.w&&mine.length)?`<div class="chips picked">${more.map(k=>`<button type="button" class="chip" data-drop="${k}" aria-pressed="true" aria-label="Remove ${esc(names[k])}">${esc(names[k])} &times;</button>`).join('')}${x.w?mine.map(o=>`<button type="button" class="chip" data-own="${esc(o)}" aria-pressed="true" aria-label="Remove ${esc(o)}">${esc(o)} &times;</button>`).join(''):''}</div>`:'')+
   (x.w?`<label class="ownl" for="own">${x.w}</label><div class="write"><input id="own" type="text" maxlength="60" autocomplete="off" placeholder="${x.p}"><button class="btn alt" type="button" id="add">Add</button></div>`:'')+
-  (x.t?`<label class="vh" for="story">Your family history</label><textarea id="story" rows="10" maxlength="8000" aria-describedby="said keep" placeholder="My grandmother Rose was born in Ohio in 1912. Her people were German farmers who came over in 1852. Grandpa always said one of his side fought in the Civil War...">${esc(story)}</textarea><p class="note" id="keep">This stays in your browser. We do not receive it. You can copy it with your results.</p>`:'')+
+  (x.t?`<label class="vh" for="story">Your family history</label><textarea id="story" rows="10" maxlength="8000" aria-describedby="said keep" placeholder="My grandmother Rose was born in Ohio in 1912. Her people were German farmers who came over in 1852. Grandpa always said one of his side fought in the Civil War...">${esc(story)}</textarea><p class="note" id="keep">This is saved only on this device, so you can come back to it. We do not receive it. On a shared computer, choose Start over and erase when you finish.</p>`:'')+
   `<p class="note" id="said" role="status">${x.t?esc(heard()):''}</p><div class="row go">${step?'<button class="btn alt" type="button" id="back">Back</button>':''}<button class="btn" type="button" id="next"></button></div>`;
   label();
  }else{
-  const m=match(),s=searches(),line=m.filter(g=>!g.open),open=m.filter(g=>g.open);
+  const m=match(),s=searches(),top=best(m),first=top.flat(),rest=m.filter(g=>!first.some(t=>t.n===g.n)),line=rest.filter(g=>!g.open),open=rest.filter(g=>g.open),steps=plan(top),talk=[...first,...rest].filter(g=>!TOOLS.includes(g.n));
   const ans=[...sel].filter(k=>!NONE.test(k)).map(k=>names[k]).concat(own);
   $('card').innerHTML=`<h3 id="ask" tabindex="-1">${m.length?`${m.length} ${m.length===1?'place':'places'} to look`:'Here is where to begin'}</h3>
   <p class="answers">${ans.length?`<strong>You told us:</strong> ${esc(ans.join(', '))}`:'You were not sure yet, and that is fine. Most people start there.'}</p>
   <p id="verdict">${verdict()}</p>${story.trim()?`<details class="mine"><summary>What you wrote</summary><p>${esc(story)}</p></details>`:''}
-  <div class="row"><button class="btn alt" type="button" id="back">Change my answers</button><button class="btn alt" type="button" id="copy">Copy my list</button><button class="btn alt" type="button" id="again">Start over</button></div><p class="note" id="said" role="status"></p>
+  <div class="row"><button class="btn" type="button" id="print">Print my plan</button><button class="btn alt" type="button" id="share">Send this quiz to a relative</button><button class="btn alt" type="button" id="back">Change my answers</button></div><p class="note" id="said" role="status"></p>
   <div class="row who" role="group" aria-label="Which groups to show"><span>Show:</span>${[['all','All groups'],['man','Open to men'],['woman','Open to women']].map(([k,l])=>`<button type="button" class="chip" data-who="${k}" aria-pressed="${who===k}">${l}</button>`).join('')}</div>
-  ${block('Your family may qualify you','These ask for proof of a family line, a faith or service. A match means it is worth checking, not that you are in.',line.map(card))}
+  ${top.length?`<h3>Start with ${top.length===1?'this':'these'}</h3><p class="sub">Your closest matches. A match means it is worth checking, not that you are in.</p><ol class="top">${top.map(t=>`<li><ul class="cards">${t.map(card).join('')}</ul></li>`).join('')}</ol>`:''}
+  <h3>Your plan</h3><p class="sub">Check things off as you go. Your progress is kept on this device.</p>
+  <ul class="plan">${steps.map(([k,t,u,l])=>`<li><label><input type="checkbox" data-tick="${esc(k)}"${ticks.includes(k)?' checked':''}><span>${esc(t)}</span></label>${u?`<a href="${u}">${l}</a>`:''}</li>`).join('')}</ul>
+  ${talk.length?`<div class="notebox"><h3>A note you can send</h3><p class="sub">Fill in the brackets, then send it from your own email. Nothing is sent from this page.</p><label for="to">Who is it for?</label><div class="write"><select id="to">${talk.map(g=>`<option>${esc(g.n)}</option>`).join('')}</select></div><label class="vh" for="note">Your note</label><textarea id="note" rows="12">${esc(note(talk[0].n))}</textarea><div class="row"><button class="btn alt" type="button" id="copynote">Copy the note</button><a class="btn alt" id="mail" href="mailto:">Open in my email</a></div><p class="note" id="reach"></p></div>`:''}
+  ${rest.length||s.length?`<details class="rest"><summary>See ${rest.length+s.length} more</summary>
+  ${block('Your family may qualify you','These ask for proof of a family line, a faith or service.',line.map(card))}
   ${block('Open to you now','No family papers needed.',open.map(card))}
-  ${block('Worth a search','We have not checked a group for these yet. Each link opens a web search.',s.map(([t,q])=>`<li><h4>${esc(t)}</h4><a href="${look(q)}" rel="noreferrer">Search for ${esc(t)} groups</a></li>`))}
-  <h3>How to prove your line</h3><p class="sub">Start with your own birth certificate. It names your parents. Theirs name your grandparents. Work back one generation at a time and keep a copy of each record.</p>`;
+  ${block('Worth a search','We have not checked a group for these yet. Each link opens a web search.',s.map(([t,q])=>`<li><h4>${esc(t)}</h4><a href="${look(q)}" rel="noreferrer">Search for ${esc(t)} groups</a></li>`))}</details>`:''}
+  <div class="row last"><button class="btn alt" type="button" id="copy">Copy everything</button><button class="btn alt" type="button" id="again">Start over and erase</button></div>`;
+  reach();mail();
  }
  if(focus){$('finder').scrollIntoView();$('ask').focus({preventScroll:true})}
 }
+const reach=()=>{const r=$('reach');if(!r)return;const n=$('to').value,g=G.find(x=>x.n===n);r.innerHTML=`Where to send it: <a href="${esc(LOC[n]||g.u)}">${LOC[n]?'find the chapter near you':'look for a contact on the '+esc(n)+' site'}</a>.`};
 const label=()=>{const x=Q[step],any=x.c.some(c=>sel.has(c[0]))||(x.s&&[...sel].some(k=>k.startsWith('st:')))||(x.w&&own.length&&step===0)||(x.t&&story.trim()),n=$('next');if(n)n.textContent=step===Q.length-1?'See my groups':any?'Next':'Skip'};
 const say=t=>{const s=$('said');if(s)s.textContent=t};
 const pick=k=>{const x=Q[step],on=sel.has(k);if(on)sel.delete(k);else{if(NONE.test(k))x.c.forEach(c=>sel.delete(c[0]));else x.c.forEach(c=>NONE.test(c[0])&&sel.delete(c[0]));sel.add(k)}if(!sel.has('civil')){sel.delete('union');sel.delete('confed')}};
@@ -292,6 +342,8 @@ function add(){
  if(f.length){f.forEach(k=>{if(k==='union'||k==='confed')sel.add('civil');sel.add(k)})}else if(!own.some(o=>o.toLowerCase()===v.toLowerCase()))own.push(v);
  draw();say(f.length?'Added: '+f.map(k=>names[k]).join(', ')+'.':'Added '+v+'. We will give you a search for it.');$('own').focus();save();
 }
+const reset=()=>{clearTimeout(wait);sel=new Set();own=[];step=0;who='all';story='';told=[];ticks=[];armed=back=false;draw(1);wipe();self.claude?.hot?.snapshot(()=>({sel:[]}))};
+$('erase').addEventListener('click',reset);
 $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.k){pick(d.k);draw();$('card').querySelector(`[data-k="${d.k}"]`)?.focus();save()}
  else if(d.drop){sel.delete(d.drop);draw();say('Removed '+names[d.drop]+'.');save()}
@@ -300,21 +352,31 @@ $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else if(b.id==='add')add();
  else if(b.id==='next'){if($('own')?.value.trim())add();if(Q[step].t)absorb();step++;draw(1);save()}
  else if(b.id==='back'){step=step>=Q.length?0:step-1;draw(1);save()}
- else if(b.id==='again'){sel=new Set();own=[];step=0;who='all';story='';told=[];draw(1);save()}
+ else if(b.id==='again'){if(!armed){armed=true;b.textContent='Press again to erase it all';setTimeout(()=>{armed=false;if(b.isConnected)b.textContent='Start over and erase'},5000)}else reset()}
+ else if(b.id==='print')window.print();
+ else if(b.id==='share')share();
+ else if(b.id==='copynote')put($('note').value,'Note copied.');
  else if(b.id==='copy')copy();
 });
-$('card').addEventListener('change',e=>{if(e.target.id==='state'&&e.target.value){sel.delete('dkwhere');sel.add('st:'+e.target.value);const v=e.target.value;draw();say('Added '+v+'. Choose another if you like.');$('state').focus();save()}});
+$('card').addEventListener('change',e=>{if(e.target.id==='state'&&e.target.value){sel.delete('dkwhere');sel.add('st:'+e.target.value);const v=e.target.value;draw();say('Added '+v+'. Choose another if you like.');$('state').focus();save()}
+ else if(e.target.dataset.tick){const k=e.target.dataset.tick;ticks=ticks.filter(x=>x!==k);if(e.target.checked)ticks.push(k);save()}
+ else if(e.target.id==='to'){$('note').value=note(e.target.value);reach();mail()}});
 $('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='own'){e.preventDefault();add()}});
-let wait;
-$('card').addEventListener('input',e=>{if(e.target.id!=='story')return;story=e.target.value;label();clearTimeout(wait);wait=setTimeout(()=>{if($('story'))say(heard());save()},500)});
-async function copy(){const t=match().map(g=>`${g.n}\n${g.r}\nFirst step: ${g.d}\n${g.u}`).concat(searches().map(([t,q])=>`${t}\n${look(q)}`)).concat(story.trim()?['What I know about my family\n'+story.trim()]:[]).join('\n\n');try{await navigator.clipboard.writeText(t);say('Copied.')}catch{say('Copy was blocked by your browser.')}}
+$('card').addEventListener('input',e=>{if(e.target.id==='note')mail();if(e.target.id!=='story')return;story=e.target.value;label();clearTimeout(wait);wait=setTimeout(()=>{if($('story'))say(heard());save()},500)});
+const copy=()=>{const m=match(),top=best(m);put([['MY PLAN',...plan(top).map(([,t,u])=>'[ ] '+t+(u?' '+u:''))].join('\n'),...m.map(g=>`${g.n}\n${g.r}\n${LOC[g.n]||g.u}`),...searches().map(([t,q])=>`${t}\n${look(q)}`),...(story.trim()?['WHAT I KNOW ABOUT MY FAMILY\n'+story.trim()]:[])].join('\n\n'),'Copied your plan, your groups and what you wrote.')};
+addEventListener('pagehide',()=>{if(sel.size||own.length||story)save()});
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('.mine:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>opened.forEach(d=>d.open=false));
 $('reveal').innerHTML=$('reveal').textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
 const spans=[...document.querySelectorAll('#reveal span')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=spans.indexOf(e.target);setTimeout(()=>e.target.classList.add('on'),(i%8)*60);io.unobserve(e.target)}}),{rootMargin:'0px 0px -30% 0px'});
 spans.forEach(w=>io.observe(w));
 document.querySelector('[href="#privacy"]').addEventListener('click',()=>{$('privacy').open=true});
-const start=d=>{if(d?.sel){sel=new Set(d.sel);own=d.own||[];step=d.step||0;who=d.who||'all';story=d.story||'';told=d.told||[]}draw()};
-start();self.claude?.hot?.ready?.(d=>d?.sel&&start(d));
+const start=d=>{if(d?.sel){sel=new Set(d.sel.filter(k=>names[k]));own=(d.own||[]).map(String);step=Math.min(Math.max(+d.step||0,0),Q.length);who=['man','woman'].includes(d.who)?d.who:'all';story=String(d.story||'');told=d.told||[];ticks=d.ticks||[]}draw()};
+let kept=null;try{kept=JSON.parse(localStorage.getItem(KEY))}catch{}
+back=Array.isArray(kept?.sel)&&!!(kept.sel.length||kept.own?.length||kept.story);
+start(back?kept:null);self.claude?.hot?.ready?.(d=>d?.sel?.length&&start(d));
 }
 </script>
 </body></html>
