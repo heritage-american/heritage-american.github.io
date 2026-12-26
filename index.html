@@ -15,12 +15,12 @@
 <style>
 :root{color-scheme:light;--mist:#fbf5e6;--ink:#15130f;--soft:#4b463d;--blue:#cf2a10;--deep:#a11d08;--gray:#7b766c;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scroll-behavior:smooth}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--mist);color:var(--ink);font:500 16px/24px Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0}
 h1,h2,h3{text-wrap:balance;font-weight:700}
 p,li,dd{text-wrap:pretty}
-h1,h2,h3,.def,#line p,#count{font-family:"Courier Prime","American Typewriter",Courier,monospace;font-weight:700}
+h1,h2,h3,.def,#line p{font-family:"Courier Prime","American Typewriter",Courier,monospace;font-weight:700}
 h2{font-size:36px;line-height:40px;letter-spacing:-.03em}
 h3{font-size:20px;line-height:28px}
 a{color:var(--blue)}
@@ -28,9 +28,9 @@ a{color:var(--blue)}
 section,footer{padding:64px max(5vw,16px)}
 .skip{position:absolute;left:16px;top:-80px;background:#fff;padding:12px 16px;border-radius:4px;z-index:9}.skip:focus{top:16px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}
-nav{position:sticky;top:12px;z-index:5;width:max-content;max-width:calc(100% - 32px);margin:12px auto -72px;display:flex;gap:4px;padding:8px;border-radius:4px;background:rgb(251 245 230/.92);backdrop-filter:blur(8px);border:2px solid var(--ink)}
+nav{position:relative;top:12px;z-index:5;width:max-content;max-width:calc(100% - 32px);margin:12px auto -72px;display:flex;gap:4px;padding:8px;border-radius:4px;background:rgb(251 245 230/.92);backdrop-filter:blur(8px);border:2px solid var(--ink)}
 nav a{color:var(--ink);text-decoration:none;font-size:14px;line-height:20px;font-weight:600;padding:12px;border-radius:4px;transition:background .3s var(--ease)}
-nav a:hover{background:#eadfc6}nav a[aria-current]{background:var(--ink);color:var(--mist)}
+nav a:hover{background:#eadfc6}
 /* print field: paper speckle over everything decorative */
 .print{position:relative;isolation:isolate;background:var(--mist)}
 .print::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .06 0 0 0 -22 6.2'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23f)' opacity='.32'/%3E%3C/svg%3E")}
@@ -45,7 +45,7 @@ nav a:hover{background:#eadfc6}nav a[aria-current]{background:var(--ink);color:v
 .btn:hover{background:var(--deep)}.btn:active{transform:scale(.98)}
 .btn.alt{background:#fff;color:var(--blue)}.btn.alt:hover{background:var(--mist)}
 /* finder */
-.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;margin-top:32px;align-items:start}
+.narrow{max-width:760px}#out{margin-top:24px}
 .sub{max-width:680px;margin-top:12px;color:var(--soft)}
 label,legend{font-weight:700;padding:0}
 textarea{display:block;width:100%;margin:8px 0 12px;padding:12px;border:1px solid #15130f;border-radius:4px;background:#fff;color:var(--ink);font:500 16px/24px Manrope,sans-serif;resize:vertical}
@@ -55,18 +55,19 @@ fieldset{border:0;margin-top:24px}
 .chip:hover{background:#eadfc6}.chip:active{transform:scale(.98)}
 .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.write{display:flex;gap:8px;margin-top:8px}.write input{flex:1;padding:12px;border:1px solid #15130f;border-radius:4px;background:#fff;color:var(--ink);font:500 16px/24px Manrope,sans-serif}.write input::placeholder{color:var(--gray)}#owns:empty,#ownnote:empty{display:none}
+.write{display:flex;gap:8px;margin-top:8px}.write input{flex:1;padding:12px;border:1px solid #15130f;border-radius:4px;background:#fff;color:var(--ink);font:500 16px/24px Manrope,sans-serif}.write input::placeholder{color:var(--gray)}
 .note{font-size:14px;line-height:20px;color:var(--soft);margin-top:8px}
 #out{background:#fffdf7;border:2px solid var(--ink);border-radius:4px;padding:24px}
-#count{font-size:24px;line-height:32px}
-#verdict{margin-top:8px;font-weight:700}#verdict:empty{display:none}
-#out ul{list-style:none}
-#out li{padding:24px 0;border-bottom:1px solid #d8cdb4}
-#out li:last-child{border:0;padding-bottom:0}
-.tag{display:inline-block;font-size:14px;line-height:20px;font-weight:600;padding:4px 8px;border-radius:4px;background:#eadfc6;color:var(--ink);margin:4px 0 8px}
-.tag.c{background:#fff;color:var(--deep);border:1px solid var(--deep)}
-#out dl{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 12px;margin:8px 0 12px}
-dt{font-weight:700}
+#ask{font-size:30px;line-height:36px;outline:0}
+#num{font-weight:700;font-size:14px;line-height:20px}.track{height:8px;margin:8px 0 24px;background:#eadfc6;overflow:hidden}#bar{height:100%;background:var(--blue);transform-origin:left;transition:transform .5s var(--ease)}
+.big{margin-top:24px}.big .chip{font-size:16px;line-height:24px;padding:12px 16px}.picked{margin-top:12px}
+.follow{margin-top:16px;padding:16px;background:var(--mist);border:1px solid var(--ink);border-radius:4px}
+.ownl{display:block;margin-top:24px}.write select{flex:1;padding:12px;border:1px solid #15130f;border-radius:4px;background:#fff;color:var(--ink);font:500 16px/24px Manrope,sans-serif}.write:has(select){margin-top:24px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.go{margin-top:24px;justify-content:space-between}.go .btn:only-child{margin-left:auto}
+.answers{margin:12px 0}#verdict{font-weight:700;margin-bottom:16px}.who{margin-top:16px}#card>h3:not(#ask){margin-top:40px;font-size:24px;line-height:32px}#card>.sub{margin-top:4px}
+.cards{list-style:none}.cards li{padding:16px 0;border-bottom:1px solid #d8cdb4}.cards li:last-child{border:0}.cards p{margin-top:4px}.cards a{display:inline-block;margin-top:8px}h4{margin:0;font:700 18px/28px Manrope,sans-serif}.why{font-size:14px;line-height:20px;font-weight:600;color:var(--deep)}
+#tell{margin-top:16px;border:0}#tell textarea{margin-bottom:12px}[hidden]{display:none!important}
 /* reveal */
 #line{padding-block:96px;text-align:center;background:var(--ink);color:var(--mist)}
 #line p{max-width:900px;margin:auto;font-size:48px;line-height:1.05;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
@@ -83,11 +84,10 @@ summary{cursor:pointer;font-weight:700;font-size:18px;line-height:28px;padding:1
 details p{padding-bottom:16px;max-width:680px;color:var(--soft)}
 footer{background:var(--ink);color:#eadfc6;font-size:14px;line-height:20px;padding-block:40px}
 footer a{color:#fff}footer p+p{margin-top:8px}
-@media(max-width:820px){#top .in{grid-template-columns:minmax(0,1fr);gap:0}#top img{order:2;max-width:560px;margin:auto}.lead{padding-bottom:24px}.tool,.cols{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media(max-width:820px){#top .in{grid-template-columns:minmax(0,1fr);gap:0}#top img{order:2;max-width:560px;margin:auto}.lead{padding-bottom:24px}.cols{grid-template-columns:minmax(0,1fr);gap:32px}}
 @media(max-width:600px){
  #line p{font-size:36px;line-height:40px}h2{font-size:30px;line-height:36px}.lead h1{font-size:48px}.lead h2{font-size:20px;line-height:28px}
  nav a{padding:12px 8px}#out{padding:16px}
- #out dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.chip{transition:none}}
 </style>
@@ -98,25 +98,14 @@ footer a{color:#fff}footer p+p{margin-top:8px}
 <main>
 <section id="top" class="print"><div class="in">
 <img src="man.jpg" width="1620" height="1195" alt="Ink print of a man in a gray suit and dark tie against a red block">
- <div class="lead"><h1>Heritage American</h1><h2>Find the American groups your family line opens to you.</h2><p>Share what you know about your family. See which groups fit, what they ask for and where to start.</p><a class="btn" href="#finder">Find my groups</a></div>
+ <div class="lead"><h1>Heritage American</h1><h2>Find the American groups your family line opens to you.</h2><p>Answer five quick questions. See which groups fit, what they ask for and where to start.</p><a class="btn" href="#finder">Find my groups</a></div>
 </div></section>
 
-<section id="finder"><div class="in">
- <h2>Start with what you know</h2>
- <p class="sub">Write it the way you would tell a friend, or tap the prompts. Family stories count here. Proof comes later.</p>
- <div class="tool">
-  <form id="form">
-   <label for="story">Tell us about your family</label>
-   <textarea id="story" rows="4" maxlength="1500" aria-describedby="heard"></textarea>
-   <div class="row"><button class="btn" type="submit">Read my story</button><button class="btn alt" type="button" id="clear">Start over</button></div>
-   <p class="note" id="heard" role="status">This is an example. Start over to enter your own family.</p>
-   <div id="groups"></div>
-   <fieldset><legend><label for="own">Not listed? Write it in</label></legend>
-    <div class="write"><input id="own" type="text" maxlength="60" autocomplete="off" aria-describedby="ownnote" placeholder="A country, war, place, faith or trade"><button class="btn alt" type="button" id="add">Add</button></div>
-    <div class="chips" id="owns"></div><p class="note" id="ownnote" role="status"></p></fieldset>
-  </form>
-  <div id="out"><h3 id="count" role="status"></h3><p id="verdict"></p><p class="note" id="stage"></p><ul id="list"></ul><div class="row" id="copyrow"><button class="btn alt" type="button" id="copy">Copy my list</button><span class="note" id="copied" role="status"></span></div></div>
- </div>
+<section id="finder"><div class="in narrow">
+ <h2>Find your place in the story</h2>
+ <p class="sub">Five quick questions. Skip anything you do not know.</p>
+ <div id="out"><div id="progress"><p id="num"></p><div class="track"><div id="bar"></div></div></div><div id="card"></div></div>
+ <details id="tell"><summary>Would you rather tell us in your own words?</summary><form id="form"><label for="story">Write what you know about your family</label><textarea id="story" rows="4" maxlength="1500" aria-describedby="heard" placeholder="My mother’s family were German farmers who came to Ohio in 1852. Another ancestor fought in the Civil War."></textarea><button class="btn" type="submit">Read my story</button><p class="note" id="heard" role="status"></p></form></details>
 </div></section>
 
 <section id="line"><p id="reveal">Every family line is a record of someone who came, served, built or endured. Find yours and carry it forward.</p></section>
@@ -155,133 +144,170 @@ footer a{color:#fff}footer p+p{margin-top:8px}
  <details><summary>What does the 1890 cutoff mean?</summary><p>On this site, Heritage American describes someone with at least one family line in this country in or before 1890. It is this site’s definition, not a rule used by the groups listed.</p></details>
  <details><summary>What if my family arrived after 1890?</summary><p>That line is outside the definition used here. You may still have another line that fits, and many of the groups listed have no arrival date rule, so the finder will still show you where to look.</p></details>
  <details><summary>Can I join more than one group?</summary><p>Usually yes. One well documented line can support several applications, so keep copies of everything you order.</p></details>
- <details id="privacy"><summary>What happens to the answers I enter?</summary><p>They stay in your browser. This page does not send your family details to anyone, and it has no accounts. If you press a search link for something you wrote in, those words go to the search site DuckDuckGo.</p></details>
+ <details id="privacy"><summary>What happens to the answers I enter?</summary><p>They stay in your browser. This page does not send your family details to anyone, and it has no accounts. If you press a search link those words go to the search site DuckDuckGo.</p></details>
 </div></section>
 </main>
 <footer><div class="in"><p>Independent guide. Not affiliated with or endorsed by the groups listed. Rules were checked in December 2026 and can change, so confirm with each group before you apply.</p><p><a href="#privacy">Privacy</a> &nbsp; <a href="#top">Back to top</a></p></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i);
-const P=[
- {t:'Which membership rules should we use?',one:1,c:[['man','Groups for men'],['woman','Groups for women'],['any','Show both']]},
- {t:'Where did your family come from?',c:[['german','German'],['irish','Irish'],['english','English'],['scottish','Scottish'],['ulster','Scots Irish'],['welsh','Welsh'],['french','French or French Canadian'],['norwegian','Norwegian'],['swedish','Swedish or Danish'],['italian','Italian'],['polish','Polish'],['czech','Czech or Slovak'],['jewish','Jewish'],['mexican','Mexican or Spanish'],['chinese','Chinese'],['black','African American'],['native','Native American'],['unsure','I do not know yet']]},
- {t:'Early America',c:[['colonist','Colonial settler'],['mayflower','Mayflower passenger'],['virginia','Early Virginia colonist'],['dutch','Colonial Dutch'],['huguenot','French Huguenot'],['enslaved','Ancestor enslaved in America']]},
- {t:'Wars your family served in',c:[['rev','Revolutionary War'],['w1812','War of 1812'],['mexwar','Mexican War, 1846 to 1848'],['union','Civil War, Union'],['confed','Civil War, Confederate'],['legion','World War I or later']]},
- {t:'Pioneer places',c:[['ohio','Ohio by 1860'],['texas','Texas before 1846'],['utah','Utah before 1869'],['oklahoma','Oklahoma before 1907'],['ellis','Arrived through New York']]},
- {t:'About you',c:[['served','I served in the military'],['catholic','Practicing Catholic'],['eagle','Eagle Scout'],['rural','Farm or rural community']]},
- {t:'When did your earliest line arrive?',one:1,c:[['a1','In or before 1890'],['a2','After 1890'],['a0','Not sure']]},
- {t:'How far back can you prove it?',one:1,c:[['p0','Family stories'],['p1','Back to grandparents'],['p2','Back to the ancestor']]}
+const STATES='Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming'.split(',');
+// q question, h help, c likely answers, w write in label, s state picker
+const Q=[
+ {q:'Where did your family come from?',h:'Pick every place you know of. Most families have more than one.',c:[['german','Germany'],['english','England'],['irish','Ireland'],['scottish','Scotland'],['italian','Italy'],['mexican','Mexico or Spain'],['polish','Poland'],['black','Africa'],['native','Native American'],['dkfrom','I do not know yet']],w:'Somewhere else? Write it in',p:'Norway, Wales, China'},
+ {q:'When did they get here?',h:'A guess is fine. Pick more than one if different sides came at different times.',c:[['e0','They were always here'],['e1','Before 1776'],['e2','1776 to 1890'],['a2','After 1890'],['enslaved','Brought here enslaved'],['dkwhen','I am not sure']]},
+ {q:'Where in America did they settle?',h:'Add each state your family has lived in, as far back as you know.',s:1,c:[['dkwhere','I am not sure']]},
+ {q:'Did anyone in your family serve in a war?',h:'Count anyone, on any side of the family. Include yourself.',c:[['rev','Revolutionary War'],['w1812','War of 1812'],['civil','Civil War'],['ww','World War I or II'],['later','Korea, Vietnam or later'],['served','I served'],['dkwar','No, or not sure']],w:'Another war? Write it in',p:'Mexican War'},
+ {q:'What else fits you today?',h:'This finds groups you can enjoy now, whatever your family tree looks like.',c:[['involved','I want to get involved'],['learn','I want to learn my family history'],['catholic','I am Catholic'],['eagle','I was an Eagle Scout'],['rural','I live in a farm or rural area']],w:'Anything else? Write it in',p:'A trade, faith or hobby'}
 ];
-const names=Object.fromEntries(P.flatMap(g=>g.c));
-// n name, u link, m/w limits, all = needed, r rule, d first document, c confirm flag
+const SIDE=[['union','Union'],['confed','Confederate']];
+// answers that only come from write ins or a typed story
+const names={...Object.fromEntries(Q.flatMap(x=>x.c)),union:'Union side',confed:'Confederate side',ulster:'Northern Ireland or Scots Irish',welsh:'Wales',french:'France or French Canada',huguenot:'French Huguenot',dutch:'the Netherlands',norwegian:'Norway',swedish:'Sweden or Denmark',czech:'Czech or Slovak lands',jewish:'Jewish',chinese:'China',mexwar:'Mexican War',mayflower:'Mayflower',virginia:'Early Virginia',ellis:'New York arrival'};
+STATES.forEach(s=>names['st:'+s]=s);
 const G=[
- {n:'Sons of the American Revolution',u:'https://www.sar.org',s:'man',all:['rev'],r:'Men with documented bloodline descent from a patriot who gave qualifying service.',d:'Search for your patriot’s service record, then link each generation down to you.'},
- {n:'Daughters of the American Revolution',u:'https://www.dar.org',s:'woman',all:['rev'],r:'Women 18 or older who can prove lineal descent from a patriot, whatever their race, religion or ethnic background.',d:'Look for your patriot among existing member files, then link each generation down to you.'},
- {n:'General Society of Mayflower Descendants',u:'https://themayflowersociety.org',all:['mayflower'],r:'Documented direct descent from a Mayflower passenger. You join through a state society.',d:'Request a Mayflower Lineage Match to see which generations are already proven.'},
- {n:'Jamestowne Society',u:'https://www.jamestowne.org/membership.html',all:['virginia'],r:'Proven direct descendants of a qualifying ancestor, such as someone who lived or owned land on Jamestown Island before 1700, or held certain Virginia offices by then. Membership is by invitation.',d:'Look for your ancestor on the society’s qualifying list, then contact a member or local company.'},
- {n:'Holland Society of New York',u:'https://hollandsociety.org/join/',all:['dutch'],r:'Men and women descended from a Dutch native or a resident of a Dutch settlement in North America in or before 1675. A member must propose you. Friends membership is open to anyone interested.',d:'Check the society’s list of eligible surnames, which is not complete.'},
- {n:'Huguenot Society of America',u:'https://www.huguenotsocietyofamerica.org',all:['huguenot'],r:'Adults over 18 descended through any line from a Huguenot who left France, where the family settled in what is now the United States.',d:'File the preliminary application with the name of your Huguenot ancestor.'},
- {n:'Sons and Daughters of the United States Middle Passage',u:'https://sdusmp.org',all:['enslaved'],r:'Adults 18 or older of African descent with documented lineal descent from a person enslaved in the United States or its colonies.',d:'Trace your line to the 1870 census, then look for Freedmen’s Bureau, probate and estate records.'},
- {n:'Tribal enrollment',u:'https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-aian-ancestry',all:['native'],r:'Enrollment is citizenship, not a club. Each tribe sets its own rules, and the federal government does not decide.',d:'Identify your ancestor’s tribe, then contact its enrollment office.'},
- {n:'General Society of the War of 1812',u:'https://gswar1812.org/qualifications-for-membership/',s:'man',all:['w1812'],r:'Men who are lineal descendants of someone who served in the United States military in the War of 1812. Some state societies ask that you be 18.',d:'Look for a pension, bounty land or militia record.'},
- {n:'United States Daughters of 1812',u:'https://www.usdaughters1812.org/join/',s:'woman',all:['w1812'],r:'Women 18 or older descended from someone who gave civil, military or naval service between 1784 and 1815. Juniors may join up to age 21.',d:'Look for a pension, bounty land or militia record.'},
- {n:'Sons of Union Veterans of the Civil War',u:'https://suvcw.org',s:'man',all:['union'],r:'Men and boys 14 or older descended from a Union veteran, directly or through a line such as an uncle. Interested men without an ancestor may ask about associate membership.',d:'Request the veteran’s service or pension file from the National Archives.'},
- {n:'Auxiliary to Sons of Union Veterans',u:'https://asuvcw.org/membership-information/',s:'woman',all:['union'],r:'Women and girls 12 or older related to a Union veteran, including direct descendants, nieces and grandnieces. Women without Civil War ancestry are also invited to take part.',d:'Request the veteran’s service or pension file from the National Archives.'},
- {n:'Sons of The American Legion',u:'https://www.legion.org/about/american-legion-family/sons-of-the-american-legion/join-sons-of-the-american-legion',s:'man',all:['legion'],r:'All male descendants, adopted sons and stepsons of Legion members. Also male descendants of veterans who served honorably in World War I or since December 7, 1941 and have died.',d:'Find the veteran’s discharge paper, then take it to a local post.'},
- {n:'American Legion Auxiliary',u:'https://www.legion-aux.org',s:'woman',all:['legion'],r:'Spouses, parents, children, siblings, grandparents and grandchildren of eligible veterans, plus female veterans. The family link stops at grandchildren.',d:'Find the veteran’s discharge paper or Legion membership record.'},
- {n:'Ancient Order of Hibernians',u:'https://aoh.com',s:'man',all:['irish','catholic'],r:'Men 16 or older who are practicing Catholics of Irish birth or descent and are citizens or intend to become citizens.',d:'Contact a local division. An application needs a member to vouch for you.'},
- {n:'Ladies Ancient Order of Hibernians',u:'https://ladiesaoh.com/membership/',s:'woman',all:['irish','catholic'],r:'Women 18 or older who are practicing Catholics of Irish birth or descent. Some wives and mothers of members also qualify.',d:'Contact a local division. A member must propose you.'},
- {n:'Knights of Columbus',u:'https://www.kofc.org',s:'man',all:['catholic'],r:'Men 18 or older who are practicing Catholics.',d:'Ask your parish which council meets there.'},
- {n:'Saint Andrew’s societies',u:'https://en.wikipedia.org/wiki/St._Andrew%27s_Society',all:['scottish'],c:1,r:'Independent local societies that set their own rules. The one in Washington, D.C., for example, takes men 18 or older with a proven ancestor born in Scotland.',d:'Find the society nearest you and ask about its descent rule.'},
- {n:'Order Sons and Daughters of Italy in America',u:'https://osdia.org/membership/',all:['italian'],c:1,r:'Men and women of Italian heritage. Lodges set their own membership types, and New York lodges welcome anyone as a social member.',d:'Find a lodge near you, or ask about national membership.'},
- {n:'German American Heritage Foundation',u:'https://gahfusa.org/become-a-member',all:['german'],open:1,r:'Open to anyone interested in its mission.',d:'Join online. No lineage papers are required.'},
- {n:'First Families of the Twin Territories',u:'https://okgensoc.org',all:['oklahoma'],r:'Proven descent from someone settled in Oklahoma or Indian Territory on or before 16 November 1907.',d:'Look for the family in the 1900 census or land allotment and homestead files.'},
- {n:'National Eagle Scout Association',u:'https://nesa.org',all:['eagle'],open:1,r:'Anyone who earned the Eagle Scout rank.',d:'Have your award date ready. No lineage papers are required.'},
- {n:'Society of Colonial Wars',u:'https://gscw.org/membership/',s:'man',all:['colonist'],r:'Men 18 or older with proven lineal descent from an ancestor who gave qualifying service in the colonies. You join through a state society.',d:'Contact the registrar of the state society where your ancestor lived.'},
- {n:'Colonial Dames XVII Century',u:'https://colonialdames17c.org/become-a-member/',s:'woman',all:['colonist'],r:'Women 18 or older who are lineal descendants of someone who lived and served in one of the original colonies before 1701. Membership is by invitation.',d:'Use the inquiry form on the society’s site to reach a chapter.'},
- {n:'Descendants of Mexican War Veterans',u:'https://www.dmwv.org/membership_requirements.php',all:['mexwar'],r:'Adults 18 or older related to a United States veteran of the war with Mexico, directly or through an uncle or cousin. Associate membership needs no ancestor.',d:'Look for a pension or bounty land record.'},
- {n:'Sons of Confederate Veterans',u:'https://scv.org/membership-process/',s:'man',all:['confed'],r:'Male descendants, direct or collateral, of a veteran who served honorably in the Confederate armed forces. The minimum age is 12.',d:'Look for the veteran’s compiled service record or a state pension file.'},
- {n:'United Daughters of the Confederacy',u:'https://hqudc.org/membership/',s:'woman',all:['confed'],r:'Women 16 or older who are blood descendants, lineal or collateral, of someone who served the Confederacy or gave it material aid.',d:'Look for the ancestor’s compiled service record or a state pension file.'},
- {n:'Veterans of Foreign Wars',u:'https://www.vfw.org/join/eligibility',all:['served'],r:'People who served honorably, or are serving, in a war, campaign or expedition on foreign soil or in hostile waters. Close family of an eligible person may apply to the Auxiliary.',d:'Find your discharge paper, which should list any campaign medals.'},
- {n:'The American Legion',u:'https://www.legion.org/join',all:['served'],c:2,r:'A national organization for wartime veterans. Ask a local post how your dates of service apply.',d:'Find your discharge paper, then visit a local post.'},
- {n:'St. George’s Society of New York',u:'https://www.stgeorgessociety.org/our-community',all:['english'],open:1,r:'A New York social society for British expatriates and Americans who share an interest in British culture.',d:'Look at the membership levels online. No lineage papers are mentioned.'},
- {n:'Scotch-Irish Society of the United States',u:'https://sites.rootsweb.com/~sisusa/',all:['ulster'],c:2,r:'Citizens and permanent residents of Scotch-Irish descent through any line. Others may ask about associate membership.',d:'Trace the ancestor who left Ulster, then ask the society for its current form.'},
- {n:'Welsh North American Association',u:'https://www.festivalofwales.org/become-a-member',all:['welsh'],open:1,r:'Annual membership for people who want to support Welsh heritage in North America.',d:'Join online, or attend the yearly festival first.'},
- {n:'American-French Genealogical Society',u:'https://afgs.org',all:['french'],c:2,r:'A research society for people tracing French and French Canadian families.',d:'Collect the parish or town names your family used, then ask about library help.'},
- {n:'Sons of Norway',u:'https://www.sofn.com/about_us/',all:['norwegian'],c:2,r:'A fraternal organization that promotes Norwegian heritage and culture through local lodges.',d:'Find a lodge near you and ask about joining.'},
- {n:'Vasa Order of America',u:'https://www.vasaorder.com',all:['swedish'],c:2,r:'People 14 or older of Nordic birth or ancestry and their spouses. Others who support Nordic culture may also ask.',d:'Find a local lodge and ask about joining.'},
- {n:'Polish National Alliance',u:'https://pna-znp.org/about-us/values-and-history/',all:['polish'],open:1,r:'A fraternal insurance society with Polish roots that is open to everyone. Membership is tied to its insurance.',d:'Read what membership includes before you sign up.'},
- {n:'Czechoslovak Genealogical Society International',u:'https://cgsi.org/get-involved/purchase-membership',all:['czech'],open:1,r:'A research society for people tracing families from the Czech and Slovak lands.',d:'Collect the village name in its original spelling.'},
- {n:'JewishGen',u:'https://www.jewishgen.org',all:['jewish'],open:1,r:'A record search and research site for Jewish family history rather than a membership group.',d:'Search the family name along with the ancestral town.'},
- {n:'Los Bexareños Genealogical and Historical Society',u:'https://www.losbexarenos.org/become-a-member',all:['mexican'],c:2,r:'A San Antonio society for research into Hispanic families of Texas, Mexico and the Southwest.',d:'Collect church and town names, then ask about joining.'},
- {n:'Chinese American Citizens Alliance',u:'https://www.cacanational.org/get-involved/membership',all:['chinese'],c:2,r:'A national civic organization for the Chinese American community, organized in local lodges.',d:'Find a lodge near you and ask about joining.'},
- {n:'Afro-American Historical and Genealogical Society',u:'https://www.aahgs.org',all:['black'],c:2,r:'A national society for African American family history, with local chapters.',d:'Trace your line to the 1870 census, then ask a chapter for help.'},
- {n:'Pennsylvania German Society',u:'https://pgs.org/membership.html',all:['german'],open:1,r:'Open to anyone interested in preserving Pennsylvania German culture.',d:'Join by mail or online. No lineage papers are required.'},
- {n:'Ohio Genealogical Society lineage groups',u:'https://www.ogs.org/about/lineage/',all:['ohio'],r:'Direct descendants of someone settled in Ohio from 1803 to 1820, or from 1821 to 1860. Each period has its own group.',d:'Look for the family in Ohio land, tax or census records.'},
- {n:'Sons of the Republic of Texas',u:'https://srttexas.org/membership/',s:'man',all:['texas'],r:'Men who are direct lineal descendants of a resident of the Republic of Texas before February 19, 1846.',d:'Look for a Texas land grant or an 1840s tax roll.'},
- {n:'Daughters of the Republic of Texas',u:'https://drtinfo.org/Members/Members/Join/How-to-Become-a-Member.aspx',s:'woman',all:['texas'],r:'Women 16 or older who are lineal descendants of a loyal resident or colonist of Texas before February 19, 1846.',d:'Look for a Texas land grant or an 1840s tax roll.'},
- {n:'Sons of Utah Pioneers',u:'https://www.sup1847.com/join-sup/',s:'man',all:['utah'],open:1,r:'Men who admire the heritage of the early pioneers of Utah. Pioneer ancestry is not required.',d:'Find a chapter near you.'},
- {n:'Daughters of Utah Pioneers',u:'https://isdup.org/home/join/',s:'woman',all:['utah'],r:'Women over 18 with a direct line ancestor who came to or was born in Utah Territory before May 10, 1869.',d:'Look for your ancestor in pioneer company lists and the 1860 census.'},
- {n:'National Grange',u:'https://www.nationalgrange.org/about/',all:['rural'],open:1,r:'A farm and community organization that welcomes people of good moral character.',d:'Find a local Grange near you.'},
- {n:'FamilySearch',u:'https://www.familysearch.org',all:['unsure'],open:1,r:'A free family tree and record search rather than a group. It is a good first stop when you do not know your roots.',d:'Create an account and add your parents and grandparents.'},
- {n:'Statue of Liberty and Ellis Island passenger search',u:'https://www.statueofliberty.org/arrival-search/',all:['ellis'],open:1,r:'A record search rather than a group. It helps you find the arrival that starts your American line.',d:'Search the original spelling of the family name and an approximate birth year.'}
+ {n:'Sons of the American Revolution',u:'https://www.sar.org',s:'man',w:[["rev"],["e1"]],r:'Men with documented bloodline descent from a patriot who gave qualifying service.',d:'Search for your patriot’s service record, then link each generation down to you.'},
+ {n:'Daughters of the American Revolution',u:'https://www.dar.org',s:'woman',w:[["rev"],["e1"]],r:'Women 18 or older who can prove lineal descent from a patriot, whatever their race, religion or ethnic background.',d:'Look for your patriot among existing member files, then link each generation down to you.'},
+ {n:'General Society of Mayflower Descendants',u:'https://themayflowersociety.org',w:[["mayflower"],["e1","st:Massachusetts"]],r:'Documented direct descent from a Mayflower passenger. You join through a state society.',d:'Request a Mayflower Lineage Match to see which generations are already proven.'},
+ {n:'Jamestowne Society',u:'https://www.jamestowne.org/membership.html',w:[["virginia"],["e1","st:Virginia"]],r:'Proven direct descendants of a qualifying ancestor, such as someone who lived or owned land on Jamestown Island before 1700, or held certain Virginia offices by then. Membership is by invitation.',d:'Look for your ancestor on the society’s qualifying list, then contact a member or local company.'},
+ {n:'Holland Society of New York',u:'https://hollandsociety.org/join/',w:[["dutch","e1"],["dutch"]],r:'Men and women descended from a Dutch native or a resident of a Dutch settlement in North America in or before 1675. A member must propose you. Friends membership is open to anyone interested.',d:'Check the society’s list of eligible surnames, which is not complete.'},
+ {n:'Huguenot Society of America',u:'https://www.huguenotsocietyofamerica.org',w:[["huguenot"],["french","e1"]],r:'Adults over 18 descended through any line from a Huguenot who left France, where the family settled in what is now the United States.',d:'File the preliminary application with the name of your Huguenot ancestor.'},
+ {n:'Sons and Daughters of the United States Middle Passage',u:'https://sdusmp.org',w:[["enslaved"]],r:'Adults 18 or older of African descent with documented lineal descent from a person enslaved in the United States or its colonies.',d:'Trace your line to the 1870 census, then look for Freedmen’s Bureau, probate and estate records.'},
+ {n:'Tribal enrollment',u:'https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-aian-ancestry',w:[["native"]],r:'Enrollment is citizenship, not a club. Each tribe sets its own rules, and the federal government does not decide.',d:'Identify your ancestor’s tribe, then contact its enrollment office.'},
+ {n:'General Society of the War of 1812',u:'https://gswar1812.org/qualifications-for-membership/',s:'man',w:[["w1812"]],r:'Men who are lineal descendants of someone who served in the United States military in the War of 1812. Some state societies ask that you be 18.',d:'Look for a pension, bounty land or militia record.'},
+ {n:'United States Daughters of 1812',u:'https://www.usdaughters1812.org/join/',s:'woman',w:[["w1812"]],r:'Women 18 or older descended from someone who gave civil, military or naval service between 1784 and 1815. Juniors may join up to age 21.',d:'Look for a pension, bounty land or militia record.'},
+ {n:'Sons of Union Veterans of the Civil War',u:'https://suvcw.org',s:'man',w:[["union"]],r:'Men and boys 14 or older descended from a Union veteran, directly or through a line such as an uncle. Interested men without an ancestor may ask about associate membership.',d:'Request the veteran’s service or pension file from the National Archives.'},
+ {n:'Auxiliary to Sons of Union Veterans',u:'https://asuvcw.org/membership-information/',s:'woman',w:[["union"]],r:'Women and girls 12 or older related to a Union veteran, including direct descendants, nieces and grandnieces. Women without Civil War ancestry are also invited to take part.',d:'Request the veteran’s service or pension file from the National Archives.'},
+ {n:'Sons of The American Legion',u:'https://www.legion.org/about/american-legion-family/sons-of-the-american-legion/join-sons-of-the-american-legion',s:'man',w:[["ww"],["later"]],r:'All male descendants, adopted sons and stepsons of Legion members. Also male descendants of veterans who served honorably in World War I or since December 7, 1941 and have died.',d:'Find the veteran’s discharge paper, then take it to a local post.'},
+ {n:'American Legion Auxiliary',u:'https://www.legion-aux.org',s:'woman',w:[["ww"],["later"]],r:'Spouses, parents, children, siblings, grandparents and grandchildren of eligible veterans, plus female veterans. The family link stops at grandchildren.',d:'Find the veteran’s discharge paper or Legion membership record.'},
+ {n:'Ancient Order of Hibernians',u:'https://aoh.com',s:'man',w:[["irish","catholic"],["irish"]],r:'Men 16 or older who are practicing Catholics of Irish birth or descent and are citizens or intend to become citizens.',d:'Contact a local division. An application needs a member to vouch for you.'},
+ {n:'Ladies Ancient Order of Hibernians',u:'https://ladiesaoh.com/membership/',s:'woman',w:[["irish","catholic"],["irish"]],r:'Women 18 or older who are practicing Catholics of Irish birth or descent. Some wives and mothers of members also qualify.',d:'Contact a local division. A member must propose you.'},
+ {n:'Knights of Columbus',u:'https://www.kofc.org',s:'man',w:[["catholic"]],r:'Men 18 or older who are practicing Catholics.',d:'Ask your parish which council meets there.'},
+ {n:'Saint Andrew’s societies',u:'https://en.wikipedia.org/wiki/St._Andrew%27s_Society',w:[["scottish"]],c:1,r:'Independent local societies that set their own rules. The one in Washington, D.C., for example, takes men 18 or older with a proven ancestor born in Scotland.',d:'Find the society nearest you and ask about its descent rule.'},
+ {n:'Order Sons and Daughters of Italy in America',u:'https://osdia.org/membership/',w:[["italian"]],c:1,r:'Men and women of Italian heritage. Lodges set their own membership types, and New York lodges welcome anyone as a social member.',d:'Find a lodge near you, or ask about national membership.'},
+ {n:'German American Heritage Foundation',u:'https://gahfusa.org/become-a-member',w:[["german"]],open:1,r:'Open to anyone interested in its mission.',d:'Join online. No lineage papers are required.'},
+ {n:'First Families of the Twin Territories',u:'https://okgensoc.org',w:[["st:Oklahoma"]],r:'Proven descent from someone settled in Oklahoma or Indian Territory on or before 16 November 1907.',d:'Look for the family in the 1900 census or land allotment and homestead files.'},
+ {n:'National Eagle Scout Association',u:'https://nesa.org',w:[["eagle"]],open:1,r:'Anyone who earned the Eagle Scout rank.',d:'Have your award date ready. No lineage papers are required.'},
+ {n:'Society of Colonial Wars',u:'https://gscw.org/membership/',s:'man',w:[["e1"]],r:'Men 18 or older with proven lineal descent from an ancestor who gave qualifying service in the colonies. You join through a state society.',d:'Contact the registrar of the state society where your ancestor lived.'},
+ {n:'Colonial Dames XVII Century',u:'https://colonialdames17c.org/become-a-member/',s:'woman',w:[["e1"]],r:'Women 18 or older who are lineal descendants of someone who lived and served in one of the original colonies before 1701. Membership is by invitation.',d:'Use the inquiry form on the society’s site to reach a chapter.'},
+ {n:'Descendants of Mexican War Veterans',u:'https://www.dmwv.org/membership_requirements.php',w:[["mexwar"]],r:'Adults 18 or older related to a United States veteran of the war with Mexico, directly or through an uncle or cousin. Associate membership needs no ancestor.',d:'Look for a pension or bounty land record.'},
+ {n:'Sons of Confederate Veterans',u:'https://scv.org/membership-process/',s:'man',w:[["confed"]],r:'Male descendants, direct or collateral, of a veteran who served honorably in the Confederate armed forces. The minimum age is 12.',d:'Look for the veteran’s compiled service record or a state pension file.'},
+ {n:'United Daughters of the Confederacy',u:'https://hqudc.org/membership/',s:'woman',w:[["confed"]],r:'Women 16 or older who are blood descendants, lineal or collateral, of someone who served the Confederacy or gave it material aid.',d:'Look for the ancestor’s compiled service record or a state pension file.'},
+ {n:'Veterans of Foreign Wars',u:'https://www.vfw.org/join/eligibility',w:[["served"]],r:'People who served honorably, or are serving, in a war, campaign or expedition on foreign soil or in hostile waters. Close family of an eligible person may apply to the Auxiliary.',d:'Find your discharge paper, which should list any campaign medals.'},
+ {n:'The American Legion',u:'https://www.legion.org/join',w:[["served"]],c:2,r:'A national organization for wartime veterans. Ask a local post how your dates of service apply.',d:'Find your discharge paper, then visit a local post.'},
+ {n:'St. George’s Society of New York',u:'https://www.stgeorgessociety.org/our-community',w:[["english"]],open:1,r:'A New York social society for British expatriates and Americans who share an interest in British culture.',d:'Look at the membership levels online. No lineage papers are mentioned.'},
+ {n:'Scotch-Irish Society of the United States',u:'https://sites.rootsweb.com/~sisusa/',w:[["ulster"]],c:2,r:'Citizens and permanent residents of Scotch-Irish descent through any line. Others may ask about associate membership.',d:'Trace the ancestor who left Ulster, then ask the society for its current form.'},
+ {n:'Welsh North American Association',u:'https://www.festivalofwales.org/become-a-member',w:[["welsh"]],open:1,r:'Annual membership for people who want to support Welsh heritage in North America.',d:'Join online, or attend the yearly festival first.'},
+ {n:'American-French Genealogical Society',u:'https://afgs.org',w:[["french"]],c:2,r:'A research society for people tracing French and French Canadian families.',d:'Collect the parish or town names your family used, then ask about library help.'},
+ {n:'Sons of Norway',u:'https://www.sofn.com/about_us/',w:[["norwegian"]],c:2,r:'A fraternal organization that promotes Norwegian heritage and culture through local lodges.',d:'Find a lodge near you and ask about joining.'},
+ {n:'Vasa Order of America',u:'https://www.vasaorder.com',w:[["swedish"],["norwegian"]],c:2,r:'People 14 or older of Nordic birth or ancestry and their spouses. Others who support Nordic culture may also ask.',d:'Find a local lodge and ask about joining.'},
+ {n:'Polish National Alliance',u:'https://pna-znp.org/about-us/values-and-history/',w:[["polish"]],open:1,r:'A fraternal insurance society with Polish roots that is open to everyone. Membership is tied to its insurance.',d:'Read what membership includes before you sign up.'},
+ {n:'Czechoslovak Genealogical Society International',u:'https://cgsi.org/get-involved/purchase-membership',w:[["czech"]],open:1,r:'A research society for people tracing families from the Czech and Slovak lands.',d:'Collect the village name in its original spelling.'},
+ {n:'JewishGen',u:'https://www.jewishgen.org',w:[["jewish"]],open:1,r:'A record search and research site for Jewish family history rather than a membership group.',d:'Search the family name along with the ancestral town.'},
+ {n:'Los Bexareños Genealogical and Historical Society',u:'https://www.losbexarenos.org/become-a-member',w:[["mexican"]],c:2,r:'A San Antonio society for research into Hispanic families of Texas, Mexico and the Southwest.',d:'Collect church and town names, then ask about joining.'},
+ {n:'Chinese American Citizens Alliance',u:'https://www.cacanational.org/get-involved/membership',w:[["chinese"]],c:2,r:'A national civic organization for the Chinese American community, organized in local lodges.',d:'Find a lodge near you and ask about joining.'},
+ {n:'Afro-American Historical and Genealogical Society',u:'https://www.aahgs.org',w:[["black"],["enslaved"]],c:2,r:'A national society for African American family history, with local chapters.',d:'Trace your line to the 1870 census, then ask a chapter for help.'},
+ {n:'Pennsylvania German Society',u:'https://pgs.org/membership.html',w:[["german","st:Pennsylvania"]],open:1,r:'Open to anyone interested in preserving Pennsylvania German culture.',d:'Join by mail or online. No lineage papers are required.'},
+ {n:'Ohio Genealogical Society lineage groups',u:'https://www.ogs.org/about/lineage/',w:[["st:Ohio"]],r:'Direct descendants of someone settled in Ohio from 1803 to 1820, or from 1821 to 1860. Each period has its own group.',d:'Look for the family in Ohio land, tax or census records.'},
+ {n:'Sons of the Republic of Texas',u:'https://srttexas.org/membership/',s:'man',w:[["st:Texas"]],r:'Men who are direct lineal descendants of a resident of the Republic of Texas before February 19, 1846.',d:'Look for a Texas land grant or an 1840s tax roll.'},
+ {n:'Daughters of the Republic of Texas',u:'https://drtinfo.org/Members/Members/Join/How-to-Become-a-Member.aspx',s:'woman',w:[["st:Texas"]],r:'Women 16 or older who are lineal descendants of a loyal resident or colonist of Texas before February 19, 1846.',d:'Look for a Texas land grant or an 1840s tax roll.'},
+ {n:'Sons of Utah Pioneers',u:'https://www.sup1847.com/join-sup/',s:'man',w:[["st:Utah"]],open:1,r:'Men who admire the heritage of the early pioneers of Utah. Pioneer ancestry is not required.',d:'Find a chapter near you.'},
+ {n:'Daughters of Utah Pioneers',u:'https://isdup.org/home/join/',s:'woman',w:[["st:Utah"]],r:'Women over 18 with a direct line ancestor who came to or was born in Utah Territory before May 10, 1869.',d:'Look for your ancestor in pioneer company lists and the 1860 census.'},
+ {n:'National Grange',u:'https://www.nationalgrange.org/about/',w:[["rural"],["involved"]],open:1,r:'A farm and community organization that welcomes people of good moral character.',d:'Find a local Grange near you.'},
+ {n:'FamilySearch',u:'https://www.familysearch.org',w:[["learn"],["dkfrom"],["dkwhen"],["dkwhere"]],open:1,r:'A free family tree and record search rather than a group. It is a good first stop when you do not know your roots.',d:'Create an account and add your parents and grandparents.'},
+ {n:'Statue of Liberty and Ellis Island passenger search',u:'https://www.statueofliberty.org/arrival-search/',w:[["ellis"],["a2"],["st:New York"]],open:1,r:'A free search of arrival records at the Port of New York rather than a group.',d:'Search the original spelling of the family name and an approximate birth year.'},
+ {n:'Native Sons of the Golden West',u:'https://nsgw.org/join-us/',s:'man',open:1,w:[["st:California"]],r:'United States citizens 18 or older who live in California and care about its history.',d:'Fill out the short form on their site.'},
+ {n:'Native Daughters of the Golden West',u:'https://www.ndgw.org/join/',s:'woman',open:1,w:[["st:California"]],r:'United States citizens 16 or older who live in California. You join through a local parlor.',d:'Find the parlor nearest you.'},
+ {n:'Wreaths Across America',u:'https://www.wreathsacrossamerica.org',open:1,w:[["involved"]],r:'Volunteers place wreaths on veterans’ graves each December.',d:'Find a participating cemetery near you.'},
 ];
-const W=[['colonist',/colonial (settler|america|times|era)|colonist|(sixteen|seventeen) hundreds|\b1[67]00s/],['mexwar',/mexican([ -]american)? war|war with mexico/],['confed',/confedera/],['served',/\bi (served|was in the (army|navy|marines|air force|coast guard))|\bi.?a?m a veteran/],['english',/(?<!new )england|\benglish\b/],['ulster',/ulster/],['welsh',/welsh|\bwales\b/],['french',/french(?! and indian| huguenot)|\bfrance\b|quebec|acadian|cajun/],['norwegian',/norwegian|norway/],['swedish',/swedish|sweden|danish|denmark/],['polish',/polish|poland/],['czech',/czech|slovak|bohemia|moravia/],['jewish',/jewish|yiddish/],['mexican',/mexican(?!([ -]american)? war)|(?<!new |war with )mexico|tejano|hispanic|\bspain\b/],['chinese',/chinese|\bchina\b/],['black',/african.american|black american/],['ohio',/\bohio\b/],['texas',/republic of texas|texas.{0,30}\b18[0-3]\d|\b18[0-3]\d.{0,30}texas/],['utah',/utah|mormon pioneer/],['rural',/\bgrange\b|\b(i|we) (farm|ranch)\b/],['rev',/revolution|patriot|continental army|valley forge|1776/],['mayflower',/mayflower|plymouth colony|pilgrim/],['virginia',/jamestown|colonial virginia|early virginia/],['dutch',/dutch|new netherland|new amsterdam/],['huguenot',/huguenot/],['enslaved',/enslaved|slavery|\bslaves?\b|freedmen/],['native',/native american|american indian|cherokee|choctaw|chickasaw|muscogee|\bcreek nation|seminole|navajo|sioux|lakota|ojibwe|apache|\btribe|tribal/],['w1812',/1812/],['union',/union (army|soldier|veteran|side)|fought for the union|civil war.{0,40}union/],['legion',/american legion|world war|\bww ?(1|2|i|ii)\b|vietnam|korean war|veteran of (iraq|afghanistan)/],['irish',/irish|ireland|county (cork|kerry|mayo|clare|galway|donegal)|dublin/],['scottish',/scottish|scotland|highland|\bscots?\b/],['italian',/italian|italy|sicil|naples/],['german',/german|bavaria|prussia/],['oklahoma',/oklahoma territory|indian territory|land run/],['ellis',/ellis island|castle garden/],['catholic',/catholic/],['eagle',/eagle scout/]];
-const EX='My mother’s family were German farmers who came to Ohio in 1852. Another ancestor fought for the Union in the Civil War.';
-let sel=new Set(['any','german','ohio','union','a1','p1']),own=[];
-$('groups').innerHTML=P.map((g,i)=>`<fieldset><legend>${g.t}</legend><div class="chips">${g.c.map(([k,l])=>`<button type="button" class="chip" id="c-${k}" data-k="${k}" data-g="${i}">${l}</button>`).join('')}</div></fieldset>`).join('');
-const stage={p0:'Your next step: order your own birth certificate, then your parents’ records.',p1:'Your next step: find the record that names your grandparents’ parents.',p2:'Your next step: gather one record per generation and contact the group’s registrar.'};
-// lines that by their nature were here by 1890
-const EARLY=['native','mayflower','virginia','dutch','huguenot','enslaved','colonist','rev','w1812','mexwar','union','confed','ohio','texas','utah'];
-const verdict=()=>sel.has('a1')||EARLY.some(k=>sel.has(k))?'A line here by 1890 fits Heritage American as defined on this site.':sel.has('a2')?'A line that arrived after 1890 is outside Heritage American as defined on this site. Any groups below may still fit.':sel.size>1?'Heritage American here means a line in the country by 1890. Find your earliest arrival date to check.':'';
-// arrival year in the story; "1890s" could fall on either side, so it is left unset
-const arrival=t=>{const y=[...t.matchAll(/(?:came|come|arriv|immigrat|emigrat|settled|landed)[^.\d]{0,60}(1[5-9]\d\d|20\d\d)(?!\d)(s?)/g)].filter(m=>!(m[1]==='1890'&&m[2])).map(m=>+m[1]);return y.length?(Math.min(...y)<=1890?'a1':'a2'):''};
-// drop clauses the visitor denies ("not Irish", "never served") and settle names that overlap
-const clean=x=>x.toLowerCase().replace(/scot(s|ch).?irish/g,'ulster').replace(/pennsylvania dutch/g,'german').split(/[.,;!?\n]|\bbut\b/).filter(s=>!/\b(not|no|never|isn.t|wasn.t|aren.t|weren.t|didn.t)\b/.test(s)).join(' . ');
-const hits=()=>G.filter(g=>g.all.every(k=>sel.has(k))&&(!g.s||!(sel.has('man')||sel.has('woman'))||sel.has(g.s)));
-const tag=g=>g.open?'<span class="tag">No lineage papers</span>':g.c?`<span class="tag c">${g.c===2?'Ask the group to confirm':'Varies by chapter'}</span>`:'<span class="tag">Rule checked</span>';
+const W=[['mexwar',/mexican([ -]american)? war|war with mexico/],['confed',/confedera/],['served',/\bi (served|was in the (army|navy|marines|air force|coast guard))|\bi.?a?m a veteran/],['english',/(?<!new )england|\benglish\b/],['ulster',/ulster/],['welsh',/welsh|\bwales\b/],['french',/french(?! and indian| huguenot)|\bfrance\b|quebec|acadian|cajun/],['norwegian',/norwegian|norway/],['swedish',/swedish|sweden|danish|denmark/],['polish',/polish|poland/],['czech',/czech|slovak|bohemia|moravia/],['jewish',/jewish|yiddish/],['mexican',/mexican(?!([ -]american)? war)|(?<!new |war with )mexico|tejano|hispanic|\bspain\b/],['chinese',/chinese|\bchina\b/],['black',/african.american|black american/],['rural',/\bgrange\b|\b(i|we) (farm|ranch)\b/],['rev',/revolution|patriot|continental army|valley forge|1776/],['mayflower',/mayflower|plymouth colony|pilgrim/],['virginia',/jamestown|colonial virginia|early virginia/],['dutch',/dutch|new netherland|new amsterdam/],['huguenot',/huguenot/],['enslaved',/enslaved|slavery|\bslaves?\b|freedmen/],['native',/native american|american indian|cherokee|choctaw|chickasaw|muscogee|\bcreek nation|seminole|navajo|sioux|lakota|ojibwe|apache|\btribe|tribal/],['w1812',/1812/],['union',/union (army|soldier|veteran|side)|fought for the union|civil war.{0,40}union/],['irish',/irish|ireland|county (cork|kerry|mayo|clare|galway|donegal)|dublin/],['scottish',/scottish|scotland|highland|\bscots?\b/],['italian',/italian|italy|sicil|naples/],['german',/german|bavaria|prussia/],['ellis',/ellis island|castle garden/],['catholic',/catholic/],['eagle',/eagle scout/],['e1',/colonial (settler|america|times|era)|colonist|\b1[67]00s|french and indian war/],['ww',/world war|\bww ?(1|2|i|ii)\b/],['later',/vietnam|korean war|gulf war|\biraq\b|afghanistan/],['civil',/civil war/],['black',/\bafrica\b/]];
+const EARLY=['native','e0','e1','e2','enslaved','mayflower','virginia','huguenot','rev','w1812','mexwar','civil','union','confed'];
+const FROM=['german','english','irish','scottish','italian','mexican','polish','black','native','ulster','welsh','french','dutch','norwegian','swedish','czech','jewish','chinese'];
+const NONE=/^dk/;
+let sel=new Set(),own=[],step=0,who='all';
 const esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-const find=o=>'https://duckduckgo.com/?q='+encodeURIComponent(o+' heritage society United States membership');
-function draw(){
- document.querySelectorAll('#groups .chip').forEach(b=>b.setAttribute('aria-pressed',sel.has(b.dataset.k)));
- const h=hits(),p=['p0','p1','p2'].find(k=>sel.has(k));
- $('count').textContent=h.length?`${h.length} ${h.length===1?'place':'places'} to look`:own.length?'Search for your group':'Your matches will appear here';
- $('owns').innerHTML=own.map((o,i)=>`<button type="button" class="chip" data-i="${i}" aria-label="Remove ${esc(o)}" aria-pressed="true">${esc(o)} &times;</button>`).join('');
- $('stage').textContent=h.length?(p?stage[p]:'Tell us how far back you can prove it to see your next step.'):own.length?'We do not have a checked group for what you wrote in, so start with a search.':sel.has('irish')?'The Irish groups listed here also ask for practicing Catholics. Add any other prompts that fit your family.':'Choose at least one prompt about your family, such as a war, a place or a community.';
- $('verdict').textContent=verdict();
- $('list').innerHTML=h.map(g=>`<li><h3>${g.n}</h3>${tag(g)}<dl><dt>Who fits</dt><dd>${g.r}</dd><dt>Start with</dt><dd>${g.d}</dd></dl><a href="${g.u}">Visit ${g.n}</a></li>`).join('')+own.map(o=>`<li><h3>${esc(o)}</h3><span class="tag c">Your write in</span><dl><dt>Who fits</dt><dd>We have not checked a group for this yet.</dd><dt>Start with</dt><dd>Search for a heritage, lineage or genealogical society, then read its own joining rules.</dd></dl><a href="${find(o)}" rel="noreferrer">Search for ${esc(o)} groups</a></li>`).join('');
- $('copyrow').hidden=!h.length;$('copyrow').style.display=h.length?'':'none';$('copied').textContent='';
+const look=o=>'https://duckduckgo.com/?q='+encodeURIComponent(o);
+// drop clauses the visitor denies ("not Irish", "never served") and settle names that overlap
+const clean=x=>x.toLowerCase().replace(/scot(s|ch).?irish|northern ireland/g,'ulster').replace(/pennsylvania dutch/g,'german').split(/[.,;!?\n]|\bbut\b/).filter(s=>!/\b(not|no|never|isn.t|wasn.t|aren.t|weren.t|didn.t)\b/.test(s)).join(' . ');
+const words=t=>W.filter(([,r])=>r.test(t)).map(x=>x[0]);
+const states=t=>STATES.filter(s=>s==='Washington'?/washington state|state of washington/.test(t):s==='Virginia'?/(?<!west )\bvirginia\b/.test(t):new RegExp('\\b'+s.toLowerCase()+'\\b').test(t)).map(s=>'st:'+s);
+// arrival years in the story; "1890s" could fall on either side, so it is left unset
+const arrival=t=>[...t.matchAll(/(?:came|come|arriv|immigrat|emigrat|settled|landed)[^.\d]{0,60}(1[5-9]\d\d|20\d\d)(?!\d)(s?)/g)].filter(m=>!(m[1]==='1890'&&m[2])).map(m=>+m[1]<1776?'e1':+m[1]<=1890?'e2':'a2');
+const facts=()=>{const k=new Set(sel);if(k.has('civil')&&!k.has('union')&&!k.has('confed')){k.add('union');k.add('confed')}if(k.has('e0'))k.add('native');if(!own.length&&![...sel].some(x=>!NONE.test(x))){k.add('learn');k.add('involved')}return k};
+const match=()=>{const k=facts(),late=k.has('a2')&&!EARLY.some(x=>k.has(x));return G.flatMap(g=>{if(late&&!g.open&&g.w[0][0].startsWith('st:'))return[];const w=g.w.find(a=>a.every(x=>k.has(x)));return w&&(who==='all'||!g.s||g.s===who)?[{...g,why:w}]:[]})};
+const why=w=>w.map(x=>x==='native'&&!sel.has('native')?names.e0:(x==='union'||x==='confed')&&!sel.has(x)?'Civil War':names[x]).join(' and ');
+const searches=()=>{const m=G.filter(g=>g.w.some(a=>a.every(x=>facts().has(x)))),hit=k=>m.some(g=>g.w.some(a=>a.includes(k)&&a.every(x=>facts().has(x))));
+ return [...own.map(o=>[o,o+' heritage society United States membership']),
+  ...FROM.filter(k=>sel.has(k)&&!hit(k)).map(k=>[names[k],names[k]+' heritage society United States membership']),
+  ...[...sel].filter(k=>k.startsWith('st:')).map(k=>[names[k]+' pioneer and family history',names[k]+' genealogical society first families pioneer program'])]};
+const verdict=()=>{const k=facts();return EARLY.some(x=>k.has(x))?'Your answers fit Heritage American as defined on this site: a family line here by 1890.':sel.has('a2')?'The line you described came after 1890, which is outside Heritage American as defined on this site. Another line may fit, and the groups below may still welcome you.':'Heritage American here means a family line in the country by 1890. Finding when your first ancestor arrived will settle it.'};
+const chip=([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${sel.has(k)}">${esc(l)}</button>`;
+const save=()=>self.claude?.hot?.snapshot(()=>({sel:[...sel],own,step,who,story:$('story').value}));
+const card=g=>`<li><h4>${g.n}</h4>${g.why.some(x=>sel.has(x)||x==='native'||sel.has('civil')&&(x==='union'||x==='confed'))?`<p class="why">Because you said: ${esc(why(g.why))}</p>`:''}<p>${g.r}</p><p><strong>First step:</strong> ${g.d}</p>${g.c?`<p class="note">${g.c===2?'We could not confirm this rule on the group’s own site. Ask them.':'Rules vary by chapter.'}</p>`:''}<a href="${g.u}">Visit ${g.n}</a></li>`;
+const block=(t,h,l)=>l.length?`<h3>${t}</h3><p class="sub">${h}</p><ul class="cards">${l.join('')}</ul>`:'';
+function draw(focus){
+ const done=step>=Q.length,x=Q[step];
+ $('bar').style.transform=`scaleX(${Math.min(step+1,Q.length)/Q.length})`;$('progress').hidden=done;
+ $('num').textContent=done?'':`Question ${step+1} of ${Q.length}`;
+ $('tell').hidden=step>0;
+ if(!done){
+  const more=[...sel].filter(k=>step===2?k.startsWith('st:'):names[k]&&!Q.some(q=>q.c.some(c=>c[0]===k))&&!k.startsWith('st:')&&k!=='union'&&k!=='confed'&&(step===3?k==='mexwar':step===0&&k!=='mexwar'));
+  const mine=own.filter(o=>o.step===undefined);
+  $('card').innerHTML=`<h3 id="ask" tabindex="-1">${x.q}</h3><p class="sub">${x.h}</p>`+
+  (x.s?`<div class="write"><label class="vh" for="state">State</label><select id="state"><option value="">Choose a state</option>${STATES.map(s=>`<option>${s}</option>`).join('')}</select></div>`:'')+
+  `<div class="chips big">${x.c.map(chip).join('')}</div>`+
+  (step===3&&sel.has('civil')?`<div class="follow"><p><strong>Which side in the Civil War?</strong> Skip this if you do not know.</p><div class="chips">${SIDE.map(chip).join('')}</div></div>`:'')+
+  (more.length||(x.w&&mine.length)?`<div class="chips picked">${more.map(k=>`<button type="button" class="chip" data-drop="${k}" aria-pressed="true" aria-label="Remove ${esc(names[k])}">${esc(names[k])} &times;</button>`).join('')}${x.w?mine.map(o=>`<button type="button" class="chip" data-own="${esc(o)}" aria-pressed="true" aria-label="Remove ${esc(o)}">${esc(o)} &times;</button>`).join(''):''}</div>`:'')+
+  (x.w?`<label class="ownl" for="own">${x.w}</label><div class="write"><input id="own" type="text" maxlength="60" autocomplete="off" placeholder="${x.p}"><button class="btn alt" type="button" id="add">Add</button></div>`:'')+
+  `<p class="note" id="said" role="status"></p><div class="row go">${step?'<button class="btn alt" type="button" id="back">Back</button>':''}<button class="btn" type="button" id="next"></button></div>`;
+  label();
+ }else{
+  const m=match(),s=searches(),line=m.filter(g=>!g.open),open=m.filter(g=>g.open);
+  const ans=[...sel].filter(k=>!NONE.test(k)).map(k=>names[k]).concat(own);
+  $('card').innerHTML=`<h3 id="ask" tabindex="-1">${m.length?`${m.length} ${m.length===1?'place':'places'} to look`:'Here is where to begin'}</h3>
+  <p class="answers">${ans.length?`<strong>You told us:</strong> ${esc(ans.join(', '))}`:'You were not sure yet, and that is fine. Most people start there.'}</p>
+  <p id="verdict">${verdict()}</p>
+  <div class="row"><button class="btn alt" type="button" id="back">Change my answers</button><button class="btn alt" type="button" id="copy">Copy my list</button><button class="btn alt" type="button" id="again">Start over</button></div><p class="note" id="said" role="status"></p>
+  <div class="row who" role="group" aria-label="Which groups to show"><span>Show:</span>${[['all','All groups'],['man','Open to men'],['woman','Open to women']].map(([k,l])=>`<button type="button" class="chip" data-who="${k}" aria-pressed="${who===k}">${l}</button>`).join('')}</div>
+  ${block('Your family may qualify you','These ask for proof of a family line, a faith or service. A match means it is worth checking, not that you are in.',line.map(card))}
+  ${block('Open to you now','No family papers needed.',open.map(card))}
+  ${block('Worth a search','We have not checked a group for these yet. Each link opens a web search.',s.map(([t,q])=>`<li><h4>${esc(t)}</h4><a href="${look(q)}" rel="noreferrer">Search for ${esc(t)} groups</a></li>`))}
+  <h3>How to prove your line</h3><p class="sub">Start with your own birth certificate. It names your parents. Theirs name your grandparents. Work back one generation at a time and keep a copy of each record.</p>`;
+ }
+ if(focus){$('finder').scrollIntoView();$('ask').focus({preventScroll:true})}
 }
-const save=()=>self.claude?.hot?.snapshot(()=>({sel:[...sel],own,story:$('story').value}));
-$('groups').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k,g=P[b.dataset.g],on=sel.has(k);if(g.one)g.c.forEach(c=>sel.delete(c[0]));on?sel.delete(k):sel.add(k);draw();save()});
-$('form').addEventListener('submit',e=>{e.preventDefault();
- const t=clean($('story').value);
- const f=W.filter(([,r])=>r.test(t)).map(x=>x[0]),a=arrival(t);
- if(a){['a0','a1','a2'].forEach(k=>sel.delete(k));f.push(a)}
- P.slice(1,6).forEach(g=>g.c.forEach(c=>sel.delete(c[0])));f.forEach(k=>sel.add(k));draw();save();
- $('heard').textContent=f.length?'We picked up: '+f.map(k=>k==='a1'?'Arrived in or before 1890':k==='a2'?'Arrived after 1890':names[k]).join('; ')+'. Tap any prompt to correct it.':'We did not recognize a match in that text. Name a war, country or community, or tap the prompts below.';
- if(f.length&&innerWidth<=820)$('out').scrollIntoView()});
+const label=()=>{const x=Q[step],any=x.c.some(c=>sel.has(c[0]))||(x.s&&[...sel].some(k=>k.startsWith('st:')))||(x.w&&own.length&&step===0),n=$('next');if(n)n.textContent=step===Q.length-1?'See my groups':any?'Next':'Skip'};
+const say=t=>{const s=$('said');if(s)s.textContent=t};
+const pick=k=>{const x=Q[step],on=sel.has(k);if(on)sel.delete(k);else{if(NONE.test(k))x.c.forEach(c=>sel.delete(c[0]));else x.c.forEach(c=>NONE.test(c[0])&&sel.delete(c[0]));sel.add(k)}if(!sel.has('civil')){sel.delete('union');sel.delete('confed')}};
+function add(){
+ const v=$('own').value.trim().replace(/\s+/g,' ');if(!v){say('Type something first.');$('own').focus();return}
+ const t=clean(v),f=[...words(t),...states(t)];
+ if(f.length){f.forEach(k=>{if(k==='union'||k==='confed')sel.add('civil');sel.add(k)})}else if(!own.some(o=>o.toLowerCase()===v.toLowerCase()))own.push(v);
+ draw();say(f.length?'Added: '+f.map(k=>names[k]).join(', ')+'.':'Added '+v+'. We will give you a search for it.');$('own').focus();save();
+}
+$('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.k){pick(d.k);draw();$('card').querySelector(`[data-k="${d.k}"]`)?.focus();save()}
+ else if(d.drop){sel.delete(d.drop);draw();say('Removed '+names[d.drop]+'.');save()}
+ else if(d.own!==undefined){own=own.filter(o=>o!==d.own);draw();say('Removed '+d.own+'.');save()}
+ else if(d.who){who=d.who;draw();$('card').querySelector(`[data-who="${who}"]`).focus();save()}
+ else if(b.id==='add')add();
+ else if(b.id==='next'){if($('own')?.value.trim())add();step++;draw(1);save()}
+ else if(b.id==='back'){step=step>=Q.length?0:step-1;draw(1);save()}
+ else if(b.id==='again'){sel=new Set();own=[];step=0;who='all';$('story').value='';$('heard').textContent='';draw(1);save()}
+ else if(b.id==='copy')copy();
+});
+$('card').addEventListener('change',e=>{if(e.target.id==='state'&&e.target.value){sel.delete('dkwhere');sel.add('st:'+e.target.value);const v=e.target.value;draw();say('Added '+v+'. Choose another if you like.');$('state').focus();save()}});
+$('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='own'){e.preventDefault();add()}});
+$('form').addEventListener('submit',e=>{e.preventDefault();const t=clean($('story').value),f=[...new Set([...words(t),...states(t),...arrival(t)])];
+ if(!f.length){$('heard').textContent='We did not catch a country, state, war or year in that. Add one, or answer the questions above.';return}
+ sel=new Set(f);own=[];if(sel.has('union')||sel.has('confed'))sel.add('civil');$('heard').textContent='';step=Q.length;draw(1);save()});
 $('story').addEventListener('input',save);
-const add=()=>{const v=$('own').value.trim().replace(/\s+/g,' ');if(!v){$('ownnote').textContent='Type something first, such as a country or a war.';$('own').focus();return}
- const t=clean(v),f=W.filter(([,r])=>r.test(t)).map(x=>x[0]);
- if(f.length){f.forEach(k=>sel.add(k));$('ownnote').textContent='Matched to: '+f.map(k=>names[k]).join('; ')+'.'}
- else{if(!own.some(o=>o.toLowerCase()===v.toLowerCase()))own.push(v);$('ownnote').textContent='Added '+v+'. Tap it to remove it.'}
- $('own').value='';draw();save()};
-$('add').addEventListener('click',add);
-$('own').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}});
-$('owns').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const [o]=own.splice(b.dataset.i,1);$('ownnote').textContent='Removed '+o+'.';draw();save();$('own').focus()});
-$('clear').addEventListener('click',()=>{sel=new Set();own=[];$('own').value='';$('ownnote').textContent='';$('story').value='';$('heard').textContent='Cleared. Write your story or tap the prompts below.';draw();save();$('story').focus()});
-const copy=async(t,o,el)=>{try{await navigator.clipboard.writeText(t);$(o).textContent='Copied.'}catch{if(el){el.focus();el.select()}$(o).textContent='Copy was blocked. Select the text and copy it yourself.'}};
-$('copy').addEventListener('click',()=>copy(hits().map(g=>`${g.n}\n${g.r}\nStart with: ${g.d}\n${g.u}`).join('\n\n'),'copied'));
+async function copy(){const t=match().map(g=>`${g.n}\n${g.r}\nFirst step: ${g.d}\n${g.u}`).concat(searches().map(([t,q])=>`${t}\n${look(q)}`)).join('\n\n');try{await navigator.clipboard.writeText(t);say('Copied.')}catch{say('Copy was blocked by your browser.')}}
 $('reveal').innerHTML=$('reveal').textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
-const words=[...document.querySelectorAll('#reveal span')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=words.indexOf(e.target);setTimeout(()=>e.target.classList.add('on'),(i%8)*60);io.unobserve(e.target)}}),{rootMargin:'0px 0px -30% 0px'});
-words.forEach(w=>io.observe(w));
-const links=[...document.querySelectorAll('nav a')];
-const no=new IntersectionObserver(es=>es.forEach(e=>{const a=links.find(l=>l.hash==='#'+e.target.id);e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54% 0px'});
-links.forEach(l=>no.observe(document.querySelector(l.hash)));
+const spans=[...document.querySelectorAll('#reveal span')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=spans.indexOf(e.target);setTimeout(()=>e.target.classList.add('on'),(i%8)*60);io.unobserve(e.target)}}),{rootMargin:'0px 0px -30% 0px'});
+spans.forEach(w=>io.observe(w));
 document.querySelector('[href="#privacy"]').addEventListener('click',()=>{$('privacy').open=true});
-const start=d=>{if(d?.sel){sel=new Set(d.sel);own=d.own||[];$('heard').textContent=''}$('story').value=d?.story??EX;draw()};
+const start=d=>{if(d?.sel){sel=new Set(d.sel);own=d.own||[];step=d.step||0;who=d.who||'all'}$('story').value=d?.story??'';draw()};
 start();self.claude?.hot?.ready?.(d=>d?.sel&&start(d));
 }
 </script>
